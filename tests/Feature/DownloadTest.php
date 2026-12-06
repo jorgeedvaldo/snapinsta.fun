@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Support\ToolPages;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
@@ -63,5 +64,45 @@ class DownloadTest extends TestCase
         foreach (array_keys(config('locales.supported')) as $l) {
             $this->assertSame([], array_diff($base, array_keys(json_decode(file_get_contents(lang_path("$l.json")), true))), $l);
         }
+    }
+
+    public function test_tool_pages_render_with_seo_markup(): void
+    {
+        $this->get('/pt/baixar-videos-instagram')->assertOk()
+            ->assertSee('Baixador de Vídeos do Instagram')->assertSee('FAQPage', false)
+            ->assertSee('hreflang="en"', false)->assertDontSee('noindex', false);
+        $this->get('/en/instagram-reels-downloader')->assertOk()->assertSee('Reels Downloader');
+    }
+
+    public function test_every_tool_page_exists_in_content_locales(): void
+    {
+        foreach (config('pages.content_locales') as $l) {
+            foreach (ToolPages::ids() as $id) {
+                $this->get(ToolPages::url($id, $l))->assertOk();
+            }
+        }
+    }
+
+    public function test_untranslated_locale_falls_back_to_english_and_is_noindex(): void
+    {
+        $this->get('/de/instagram-video-downloader')->assertOk()->assertSee('noindex', false);
+    }
+
+    public function test_wrong_slug_for_locale_is_404(): void
+    {
+        $this->get('/pt/instagram-video-downloader')->assertNotFound();
+        $this->get('/en/baixar-videos-instagram')->assertNotFound();
+    }
+
+    public function test_story_and_profile_links_get_clear_unsupported_error(): void
+    {
+        $this->getJson('/api/extract?lang=en&url=https://www.instagram.com/stories/someone/123/')->assertStatus(501);
+        $this->getJson('/api/extract?lang=en&url=https://www.instagram.com/someone/')->assertStatus(501);
+    }
+
+    public function test_sitemap_and_robots(): void
+    {
+        $this->get('/sitemap.xml')->assertOk()->assertSee('baixar-reels-instagram', false)->assertSee('xhtml:link', false);
+        $this->get('/robots.txt')->assertOk()->assertSee('Sitemap:');
     }
 }

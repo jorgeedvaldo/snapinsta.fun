@@ -19,3 +19,18 @@ Não suporta contas privadas, stories nem perfis. Use apenas conteúdo a que tem
 
 21 idiomas em `lang/{slug}.json` (pt, en, vi, ar, cs, de, es, fr, hi, id, it, ja, ko, pl, ro, ru, th, tr, uk, zh-cn, zh-tw), servidos em `/{slug}`.
 `/` redireciona pelo `Accept-Language`. Para adicionar um idioma: crie o JSON e registe-o em `config/locales.php`.
+
+## Páginas SEO
+
+Cada ferramenta tem página própria em `/{idioma}/{slug}` (`config/pages.php`):
+
+| Ferramenta | pt | en |
+|---|---|---|
+| Vídeos | `/pt/baixar-videos-instagram` | `/en/instagram-video-downloader` |
+| Fotos | `/pt/baixar-fotos-instagram` | `/en/instagram-photo-downloader` |
+| Reels | `/pt/baixar-reels-instagram` | `/en/instagram-reels-downloader` |
+| Stories | `/pt/baixar-stories-instagram` | `/en/instagram-story-downloader` |
+| Perfis | `/pt/baixar-perfil-instagram` | `/en/instagram-profile-downloader` |
+
+Conteúdo em `lang/{pt,en}/pages.php`. Idiomas sem conteúdo traduzido usam o inglês com `noindex`; para ativar um idioma crie `lang/{xx}/pages.php`, adicione o slug em `config/pages.php` e o código em `content_locales`.
+Inclui JSON-LD (FAQPage, HowTo, BreadcrumbList, WebApplication), `hreflang`, `/sitemap.xml` e `/robots.txt`.

@@ -25,9 +25,27 @@ class InstagramService
         return preg_match('#/(?:p|reels?|tv)/([A-Za-z0-9_-]{5,20})#', $path, $m) ? $m[1] : null;
     }
 
+    /** Stories and whole profiles need an authenticated session, which this app does not use. */
+    private function rejectUnsupportedTargets(string $input): void
+    {
+        $host = parse_url(trim($input), PHP_URL_HOST);
+        $path = parse_url(trim($input), PHP_URL_PATH) ?? '';
+        if (! $host || ! preg_match('/(^|\.)instagram\.com$/i', $host)) {
+            return;
+        }
+        if (preg_match('#^/stories/#i', $path)) {
+            throw new RuntimeException(__('pages.e_story'), 501);
+        }
+        if (preg_match('#^/[A-Za-z0-9._]+/?$#', $path) && ! preg_match('#^/(p|reels?|tv|explore|stories)/?$#i', $path)) {
+            throw new RuntimeException(__('pages.e_profile'), 501);
+        }
+    }
+
     /** @return array{code:string,items:array,thumb:?string,caption:string} */
     public function extract(string $url): array
     {
+        $this->rejectUnsupportedTargets($url);
+
         $code = $this->parseShortcode($url)
             ?? throw new InvalidArgumentException(__('e_invalid'));
 

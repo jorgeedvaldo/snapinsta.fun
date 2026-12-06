@@ -19,3 +19,19 @@ button:disabled{opacity:.6;cursor:wait}
 details{background:#fff;border-radius:10px;padding:12px 16px;margin:8px 0;box-shadow:0 1px 4px #0001}
 summary{cursor:pointer;font-weight:600}
 footer{text-align:center;color:#666;font-size:.85rem;padding:24px}
+header nav{display:flex;gap:4px;flex-wrap:wrap}
+header nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:#1c1c28;font-weight:600;font-size:.95rem}
+header nav a:hover,header nav a.active{background:#e1306c1a;color:#e1306c}
+header{gap:12px;flex-wrap:wrap}
+.how{max-width:960px}
+.how h2{margin-top:2rem}
+.how p,.how li{line-height:1.7}
+.crumbs{font-size:.9rem;color:#666;margin-bottom:1rem}.crumbs a{color:#e1306c}
+.grid,.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.box,.tool{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 1px 4px #0001}
+.box h3{margin:0 0 6px;font-size:1.05rem}.box p{margin:0}
+.tool{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+.tool:hover{box-shadow:0 4px 14px #0002}.tool span{color:#555;font-size:.92rem}
+.legal{font-size:.9rem;color:#666;margin-top:2rem}
+footer nav{display:flex;gap:6px 16px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+footer nav a{color:#555;font-size:.9rem}
