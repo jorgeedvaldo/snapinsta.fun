@@ -151,4 +151,21 @@ class DownloadTest extends TestCase
         $this->get('/en')->assertCookie('lang', 'en');
         $this->withCookie('lang', 'en')->get('/', ['CF-IPCountry' => 'JP'])->assertRedirect('/en');
     }
+
+    public function test_pages_include_tag_manager_and_adsense(): void
+    {
+        foreach (['/pt', '/en/instagram-video-downloader'] as $page) {
+            $this->get($page)->assertOk()
+                ->assertSee('googletagmanager.com/gtm.js?id=GTM-NB2JPBZ4', false)
+                ->assertSee('adsbygoogle.js?client=ca-pub-2118765549976668', false)
+                ->assertSee('<meta name="google-adsense-account" content="ca-pub-2118765549976668">', false);
+        }
+    }
+
+    public function test_tracking_scripts_are_omitted_when_ids_are_empty(): void
+    {
+        config(['services.google.tag_manager_id' => null, 'services.google.adsense_client' => null]);
+
+        $this->get('/pt')->assertOk()->assertDontSee('googletagmanager', false)->assertDontSee('adsbygoogle', false);
+    }
 }
