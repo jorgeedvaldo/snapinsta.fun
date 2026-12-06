@@ -14,3 +14,8 @@ php artisan test
 - `resources/views/home.blade.php` + `public/assets/` – interface (sem build de frontend).
 
 Não suporta contas privadas, stories nem perfis. Use apenas conteúdo a que tem direito.
+
+## Idiomas
+
+21 idiomas em `lang/{slug}.json` (pt, en, vi, ar, cs, de, es, fr, hi, id, it, ja, ko, pl, ro, ru, th, tr, uk, zh-cn, zh-tw), servidos em `/{slug}`.
+`/` redireciona pelo `Accept-Language`. Para adicionar um idioma: crie o JSON e registe-o em `config/locales.php`.

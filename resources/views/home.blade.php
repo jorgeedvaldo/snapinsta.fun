@@ -1,40 +1,55 @@
+@php
+    $locales = config('locales.supported');
+    $cur = app()->getLocale();
+    [$curName, $dir, $htmlLang] = $locales[$cur];
+@endphp
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="{{ $htmlLang }}" dir="{{ $dir }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SnapInsta.fun – Baixar vídeos, fotos e reels do Instagram</title>
-<meta name="description" content="Baixe vídeos, fotos e reels públicos do Instagram em alta qualidade. Grátis, sem registo.">
+<title>{{ __('title') }}</title>
+<meta name="description" content="{{ __('desc') }}">
+<link rel="canonical" href="{{ route('home', $cur) }}">
+@foreach ($locales as $slug => [$name, $d, $hl])
+<link rel="alternate" hreflang="{{ $hl }}" href="{{ route('home', $slug) }}">
+@endforeach
+<link rel="alternate" hreflang="x-default" href="{{ route('home', config('locales.default')) }}">
 <link rel="stylesheet" href="{{ asset('assets/style.css') }}">
 </head>
 <body>
-<header><a class="logo" href="/">Snap<span>Insta</span>.fun</a></header>
+<header>
+  <a class="logo" href="{{ route('home', $cur) }}">Snap<span>Insta</span>.fun</a>
+  <select id="lang" aria-label="Language" onchange="location.href=this.value">
+    @foreach ($locales as $slug => [$name])
+      <option value="{{ route('home', $slug) }}" @selected($slug === $cur)>{{ $name }}</option>
+    @endforeach
+  </select>
+</header>
 <main>
   <section class="hero">
-    <h1>Baixar vídeos, fotos e Reels do Instagram</h1>
-    <p>Cole o link de um post público e baixe em segundos.</p>
-    <form id="form" data-extract="{{ route('extract') }}" data-dl="{{ route('dl') }}">
-      <input id="url" type="url" required placeholder="https://www.instagram.com/reel/..." autocomplete="off">
-      <button type="button" id="paste">Colar</button>
-      <button type="submit" id="go">Baixar</button>
+    <h1>{{ __('h1') }}</h1>
+    <p>{{ __('sub') }}</p>
+    <form id="form" data-extract="{{ route('extract') }}" data-dl="{{ route('dl') }}" data-lang="{{ $cur }}"
+          data-video="{{ __('dl_video') }}" data-photo="{{ __('dl_photo') }}"
+          data-searching="{{ __('searching') }}" data-clip="{{ __('clip_err') }}">
+      <input id="url" type="url" required dir="ltr" placeholder="{{ __('ph') }}" autocomplete="off">
+      <button type="button" id="paste">{{ __('paste') }}</button>
+      <button type="submit" id="go">{{ __('btn') }}</button>
     </form>
     <p id="msg" role="alert"></p>
     <div id="result"></div>
   </section>
   <section class="how">
-    <h2>Como usar</h2>
-    <ol>
-      <li>Abra o Instagram e copie o link do post, reel ou vídeo.</li>
-      <li>Cole-o na caixa acima e clique em <b>Baixar</b>.</li>
-      <li>Escolha o ficheiro e guarde no dispositivo.</li>
-    </ol>
-    <h2>Perguntas frequentes</h2>
-    <details><summary>Funciona com contas privadas?</summary><p>Não. Apenas conteúdo público.</p></details>
-    <details><summary>É grátis?</summary><p>Sim, sem registo.</p></details>
-    <details><summary>Posso reutilizar o conteúdo?</summary><p>Respeite os direitos de autor: baixe apenas o que tem permissão para usar.</p></details>
+    <h2>{{ __('how') }}</h2>
+    <ol><li>{{ __('s1') }}</li><li>{{ __('s2') }}</li><li>{{ __('s3') }}</li></ol>
+    <h2>{{ __('faq') }}</h2>
+    <details><summary>{{ __('q1') }}</summary><p>{{ __('a1') }}</p></details>
+    <details><summary>{{ __('q2') }}</summary><p>{{ __('a2') }}</p></details>
+    <details><summary>{{ __('q3') }}</summary><p>{{ __('a3') }}</p></details>
   </section>
 </main>
-<footer>SnapInsta.fun não é afiliado ao Instagram ou à Meta. Use apenas conteúdo a que tem direito.</footer>
+<footer>{{ __('foot') }}</footer>
 <script src="{{ asset('assets/app.js') }}"></script>
 </body>
 </html>

@@ -29,22 +29,22 @@ class InstagramService
     public function extract(string $url): array
     {
         $code = $this->parseShortcode($url)
-            ?? throw new InvalidArgumentException('URL inválido. Cole o link de um post, reel ou vídeo público do Instagram.');
+            ?? throw new InvalidArgumentException(__('e_invalid'));
 
         $res = Http::withHeaders(['User-Agent' => self::UA, 'Accept-Language' => 'en-US,en;q=0.9'])
             ->timeout(15)
             ->get("https://www.instagram.com/p/{$code}/embed/captioned/");
 
         if ($res->status() === 404) {
-            throw new RuntimeException('Post não encontrado ou privado.', 404);
+            throw new RuntimeException(__('e_notfound'), 404);
         }
         if (! $res->ok()) {
-            throw new RuntimeException('O Instagram recusou o pedido. Tente novamente mais tarde.', 502);
+            throw new RuntimeException(__('e_refused'), 502);
         }
 
         $parsed = $this->parseEmbed($res->body());
         if (! $parsed['items']) {
-            throw new RuntimeException('Não foi possível obter a mídia. O post pode ser privado ou o formato mudou.', 422);
+            throw new RuntimeException(__('e_nomedia'), 422);
         }
 
         return ['code' => $code] + $parsed;

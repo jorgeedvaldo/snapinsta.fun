@@ -2,14 +2,14 @@ const $ = (id) => document.getElementById(id);
 const form = $('form'), msg = $('msg'), result = $('result'), go = $('go');
 
 $('paste').onclick = async () => {
-  try { $('url').value = await navigator.clipboard.readText(); } catch { msg.textContent = 'Não foi possível aceder à área de transferência.'; }
+  try { $('url').value = await navigator.clipboard.readText(); } catch { msg.textContent = form.dataset.clip; }
 };
 
 form.onsubmit = async (e) => {
   e.preventDefault();
-  msg.textContent = 'A procurar…'; result.innerHTML = ''; go.disabled = true;
+  msg.textContent = form.dataset.searching; result.innerHTML = ''; go.disabled = true;
   try {
-    const r = await fetch(form.dataset.extract + '?url=' + encodeURIComponent($('url').value), { headers: { Accept: 'application/json' } });
+    const r = await fetch(form.dataset.extract + '?lang=' + form.dataset.lang + '&url=' + encodeURIComponent($('url').value), { headers: { Accept: 'application/json' } });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || (d.errors && Object.values(d.errors)[0][0]) || 'Erro');
     msg.textContent = '';
@@ -20,7 +20,7 @@ form.onsubmit = async (e) => {
       if (it.type === 'video') { media.controls = true; media.poster = d.thumb || ''; media.preload = 'none'; }
       const a = document.createElement('a'); a.className = 'btn';
       a.href = form.dataset.dl + '?name=' + encodeURIComponent(d.code + '-' + (i + 1)) + '&url=' + encodeURIComponent(it.url);
-      a.textContent = it.type === 'video' ? 'Baixar vídeo' : 'Baixar foto';
+      a.textContent = it.type === 'video' ? form.dataset.video : form.dataset.photo;
       card.append(media, a); result.append(card);
     });
   } catch (err) { msg.textContent = err.message; }
