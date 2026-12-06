@@ -15,7 +15,10 @@ class DownloadTest extends TestCase
 
     public function test_extract_with_fake_instagram(): void
     {
-        Http::fake(['www.instagram.com/*' => Http::response('{"video_url":"https:\/\/a.cdninstagram.com\/v.mp4"}')]);
+        Http::fake([
+            'api.downloadgram.org/*' => Http::response('', 500),
+            'www.instagram.com/*' => Http::response('{"video_url":"https:\/\/a.cdninstagram.com\/v.mp4"}'),
+        ]);
         $this->getJson('/api/extract?url=https://www.instagram.com/reel/Cabc123XYZ/')
             ->assertOk()->assertJsonPath('items.0.type', 'video');
     }
@@ -25,10 +28,28 @@ class DownloadTest extends TestCase
         $this->getJson('/api/extract?url=https://example.com/x')->assertStatus(400);
     }
 
-    public function test_extract_private_post(): void
+    public function test_extract_reports_no_media_when_every_provider_fails(): void
     {
-        Http::fake(['www.instagram.com/*' => Http::response('', 404)]);
-        $this->getJson('/api/extract?url=https://www.instagram.com/p/Cabc123XYZ/')->assertStatus(404);
+        Http::fake(['api.downloadgram.org/*' => Http::response('', 500), 'www.instagram.com/*' => Http::response('', 404)]);
+        $this->getJson('/api/extract?url=https://www.instagram.com/p/Cabc123XYZ/')->assertStatus(422);
+    }
+
+    public function test_extract_uses_downloadgram_first(): void
+    {
+        $token = fn (string $file, string $url): string => 'https://cdn.downloadgram.org/?token=x.'.rtrim(strtr(base64_encode(json_encode(['filename' => $file, 'url' => $url])), '+/', '-_'), '=').'.sig';
+        $html = '<video poster="'.$token('a.jpg', 'https://scontent.cdninstagram.com/a.jpg').'"><source src="'.$token('v.mp4', 'https://scontent.cdninstagram.com/v.mp4').'"></video>'
+            .'<a download="" href="'.$token('v.mp4', 'https://scontent.cdninstagram.com/v.mp4').'">DOWNLOAD</a>'
+            .'<a download="" href="'.$token('evil.jpg', 'https://evil.example/x.jpg').'">DOWNLOAD</a>';
+        $script = "document['getElementById']('downloadhere')['innerHTML']='".str_replace(['"', ' '], ['\\x22', '\\x20'], $html)."';";
+        Http::fake(['api.downloadgram.org/*' => Http::response($script)]);
+
+        $this->getJson('/api/extract?url=https://www.instagram.com/reel/Cabc123XYZ/')
+            ->assertOk()
+            ->assertJsonPath('items', [['type' => 'video', 'url' => 'https://scontent.cdninstagram.com/v.mp4']])
+            ->assertJsonPath('thumb', 'https://scontent.cdninstagram.com/a.jpg');
+
+        Http::assertSent(fn ($request) => $request->url() === 'https://api.downloadgram.org/media' && $request['url'] === 'https://www.instagram.com/p/Cabc123XYZ/');
+        Http::assertNotSent(fn ($request) => str_contains($request->url(), 'www.instagram.com'));
     }
 
     public function test_dl_blocks_non_cdn(): void

@@ -2,6 +2,7 @@
 
 namespace Tests\Unit;
 
+use App\Services\Instagram\EmbedProvider;
 use App\Services\InstagramService;
 use PHPUnit\Framework\TestCase;
 
@@ -17,7 +18,7 @@ class InstagramServiceTest extends TestCase
 
     public function test_parse_embed(): void
     {
-        $s = new InstagramService;
+        $s = new EmbedProvider;
         $r = $s->parseEmbed('{"video_url":"https:\/\/x.cdninstagram.com\/v.mp4?a=1&b=2"}');
         $this->assertSame([['type' => 'video', 'url' => 'https://x.cdninstagram.com/v.mp4?a=1&b=2']], $r['items']);
         $i = $s->parseEmbed('<img class="EmbeddedMediaImage" src="https://x.fbcdn.net/a.jpg?x=1&amp;y=2">');
