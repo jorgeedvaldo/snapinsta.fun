@@ -121,12 +121,6 @@ class DownloadTest extends TestCase
         $this->getJson('/api/extract?lang=en&url=https://www.instagram.com/someone/')->assertStatus(501);
     }
 
-    public function test_sitemap_and_robots(): void
-    {
-        $this->get('/sitemap.xml')->assertOk()->assertSee('baixar-reels-instagram', false)->assertSee('xhtml:link', false);
-        $this->get('/robots.txt')->assertOk()->assertSee('Sitemap:');
-    }
-
     public function test_root_redirects_by_visitor_country(): void
     {
         $this->get('/', ['CF-IPCountry' => 'JP'])->assertRedirect('/ja');

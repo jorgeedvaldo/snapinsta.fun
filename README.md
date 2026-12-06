@@ -35,7 +35,14 @@ Cada ferramenta tem página própria em `/{idioma}/{slug}` (`config/pages.php`):
 | Perfis | `/pt/baixar-perfil-instagram` | `/en/instagram-profile-downloader` |
 
 Conteúdo em `lang/{pt,en}/pages.php`. Idiomas sem conteúdo traduzido usam o inglês com `noindex`; para ativar um idioma crie `lang/{xx}/pages.php`, adicione o slug em `config/pages.php` e o código em `content_locales`.
-Inclui JSON-LD (FAQPage, HowTo, BreadcrumbList, WebApplication), `hreflang`, `/sitemap.xml` e `/robots.txt`.
+Inclui JSON-LD (FAQPage, HowTo, BreadcrumbList, WebApplication) e `hreflang`.
+
+## Sitemaps
+
+- `/sitemap_index.xml` – índice (estilo Yoast/Rank Math) com um sitemap por idioma; `/sitemap.xml` redireciona (301) para ele.
+- `/sitemap-{idioma}.xml` – home + páginas de ferramentas (só idiomas com conteúdo), com `lastmod` e alternativas `hreflang`.
+- `/{idioma}/sitemap` – mapa do site em HTML para visitantes (link no rodapé).
+- `/robots.txt` aponta para o índice.
 
 ## Idioma automático em `/`
 
