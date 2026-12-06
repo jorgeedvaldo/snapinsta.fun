@@ -36,7 +36,7 @@ class SitemapController extends Controller
 
         // Tool pages are only listed for languages with written content; the rest are noindex.
         if (ToolPages::hasContent($locale)) {
-            foreach (ToolPages::ids() as $id) {
+            foreach ([...ToolPages::ids(), ...ToolPages::infoIds()] as $id) {
                 $urls[] = [
                     'loc' => ToolPages::url($id, $locale),
                     'lastmod' => $lastmod,
@@ -80,7 +80,7 @@ class SitemapController extends Controller
     private function lastModified(string $locale): string
     {
         $files = array_merge(
-            [lang_path("$locale.json"), lang_path("$locale/pages.php"), lang_path('en/pages.php'), config_path('pages.php')],
+            [lang_path("$locale.json"), lang_path("$locale/pages.php"), lang_path('en/pages.php'), lang_path("$locale/info.php"), config_path('pages.php')],
             glob(resource_path('views/*.blade.php')) ?: [],
             glob(resource_path('views/layouts/*.blade.php')) ?: [],
         );

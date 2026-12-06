@@ -15,7 +15,7 @@ class SitemapTest extends TestCase
 
         $xml = simplexml_load_string($response->getContent());
         $this->assertCount(count(config('locales.supported')), $xml->sitemap);
-        $this->assertSame(route('sitemap.locale', 'pt'), (string) $xml->sitemap[0]->loc);
+        $this->assertSame(route('sitemap.locale', 'en'), (string) $xml->sitemap[0]->loc);
     }
 
     public function test_legacy_sitemap_url_redirects_to_index(): void
@@ -35,6 +35,11 @@ class SitemapTest extends TestCase
             url('/pt/baixar-reels-instagram'),
             url('/pt/baixar-stories-instagram'),
             url('/pt/baixar-perfil-instagram'),
+            url('/pt/sobre'),
+            url('/pt/contato'),
+            url('/pt/politica-de-privacidade'),
+            url('/pt/termos-de-uso'),
+            url('/pt/dmca'),
         ], $locations);
 
         $alternates = $xml->url[1]->children('http://www.w3.org/1999/xhtml')->link;
