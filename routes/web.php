@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DownloadController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\ToolPageController;
 use App\Support\LocaleResolver;
 use App\Support\ToolPages;
@@ -10,8 +11,10 @@ use Illuminate\Support\Facades\Route;
 $locales = implode('|', array_keys(config('locales.supported')));
 $slugs = implode('|', array_map('preg_quote', ToolPages::allSlugs()));
 
-Route::get('/sitemap.xml', [ToolPageController::class, 'sitemap']);
-Route::get('/robots.txt', [ToolPageController::class, 'robots']);
+Route::get('/sitemap_index.xml', [SitemapController::class, 'index'])->name('sitemap.index');
+Route::redirect('/sitemap.xml', '/sitemap_index.xml', 301);
+Route::get('/sitemap-{locale}.xml', [SitemapController::class, 'locale'])->where('locale', $locales)->name('sitemap.locale');
+Route::get('/robots.txt', [SitemapController::class, 'robots']);
 
 // "/" -> remembered choice, visitor country, browser language, default (302: it depends on the visitor)
 Route::get('/', function (Request $request, LocaleResolver $resolver) {
@@ -21,6 +24,7 @@ Route::get('/', function (Request $request, LocaleResolver $resolver) {
 });
 
 Route::get('/{locale}', fn () => view('home'))->where('locale', $locales)->name('home');
+Route::get('/{locale}/sitemap', [SitemapController::class, 'page'])->where('locale', $locales)->name('sitemap.page');
 Route::get('/{locale}/{slug}', [ToolPageController::class, 'show'])->where(['locale' => $locales, 'slug' => $slugs])->name('tool');
 
 Route::middleware('throttle:20,1')->prefix('api')->group(function () {

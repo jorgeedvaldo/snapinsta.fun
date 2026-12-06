@@ -9,6 +9,8 @@ return [
         'profile' => 'Profiles',
     ],
     'tools_h' => 'Instagram Downloader',
+    'sitemap' => 'Sitemap',
+    'sitemap_languages' => 'Other languages',
     'home' => 'Home',
     'related_h' => 'More free tools',
     'how_h' => 'How to use it, step by step',

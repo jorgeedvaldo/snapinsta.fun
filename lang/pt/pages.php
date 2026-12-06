@@ -9,6 +9,8 @@ return [
         'profile' => 'Perfis',
     ],
     'tools_h' => 'Baixador de Instagram',
+    'sitemap' => 'Mapa do site',
+    'sitemap_languages' => 'Outros idiomas',
     'home' => 'Início',
     'related_h' => 'Outras ferramentas gratuitas',
     'how_h' => 'Como usar, passo a passo',

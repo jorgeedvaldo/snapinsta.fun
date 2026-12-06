@@ -68,6 +68,7 @@
     @foreach (ToolPages::ids() as $tid)
       <a href="{{ ToolPages::url($tid, $cur) }}">{{ trans('pages.tools_h') }} – {{ $tools[$tid] }}</a>
     @endforeach
+    <a href="{{ route('sitemap.page', $cur) }}">{{ trans('pages.sitemap') }}</a>
   </nav>
   <p>{{ __('foot') }}</p>
 </footer>
