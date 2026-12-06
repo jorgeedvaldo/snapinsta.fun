@@ -9,17 +9,17 @@ form.onsubmit = async (e) => {
   e.preventDefault();
   msg.textContent = 'A procurar…'; result.innerHTML = ''; go.disabled = true;
   try {
-    const r = await fetch('/api/extract?url=' + encodeURIComponent($('url').value));
+    const r = await fetch(form.dataset.extract + '?url=' + encodeURIComponent($('url').value), { headers: { Accept: 'application/json' } });
     const d = await r.json();
-    if (!r.ok) throw new Error(d.error || 'Erro');
+    if (!r.ok) throw new Error(d.error || (d.errors && Object.values(d.errors)[0][0]) || 'Erro');
     msg.textContent = '';
     d.items.forEach((it, i) => {
       const card = document.createElement('div'); card.className = 'card';
-      const proxied = '/api/dl?name=' + encodeURIComponent(d.code + '-' + (i + 1)) + '&url=' + encodeURIComponent(it.url);
       const media = document.createElement(it.type === 'video' ? 'video' : 'img');
-      if (it.type === 'video') { media.src = it.url; media.controls = true; media.poster = d.thumb || ''; media.preload = 'none'; media.referrerPolicy = 'no-referrer'; }
-      else { media.src = it.url; media.referrerPolicy = 'no-referrer'; }
-      const a = document.createElement('a'); a.className = 'btn'; a.href = proxied;
+      media.src = it.url; media.referrerPolicy = 'no-referrer';
+      if (it.type === 'video') { media.controls = true; media.poster = d.thumb || ''; media.preload = 'none'; }
+      const a = document.createElement('a'); a.className = 'btn';
+      a.href = form.dataset.dl + '?name=' + encodeURIComponent(d.code + '-' + (i + 1)) + '&url=' + encodeURIComponent(it.url);
       a.textContent = it.type === 'video' ? 'Baixar vídeo' : 'Baixar foto';
       card.append(media, a); result.append(card);
     });
