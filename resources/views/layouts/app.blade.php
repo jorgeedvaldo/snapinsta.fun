@@ -51,6 +51,7 @@
   <section class="hero">
     <h1>@yield('h1')</h1>
     <p>@yield('sub')</p>
+    @unless ($plainPage ?? false)
     <form id="form" data-extract="{{ route('extract') }}" data-dl="{{ route('dl') }}" data-lang="{{ $cur }}"
           data-video="{{ __('dl_video') }}" data-photo="{{ __('dl_photo') }}"
           data-searching="{{ __('searching') }}" data-clip="{{ __('clip_err') }}">
@@ -60,6 +61,7 @@
     </form>
     <p id="msg" role="alert"></p>
     <div id="result"></div>
+    @endunless
   </section>
   @yield('content')
 </main>
@@ -70,8 +72,15 @@
     @endforeach
     <a href="{{ route('sitemap.page', $cur) }}">{{ trans('pages.sitemap') }}</a>
   </nav>
+  <nav>
+    @foreach (ToolPages::infoIds() as $infoId)
+      <a href="{{ ToolPages::url($infoId, $cur) }}">{{ trans('info.nav.'.$infoId) }}</a>
+    @endforeach
+  </nav>
   <p>{{ __('foot') }}</p>
 </footer>
+@unless ($plainPage ?? false)
 <script src="{{ asset('assets/app.js') }}"></script>
+@endunless
 </body>
 </html>

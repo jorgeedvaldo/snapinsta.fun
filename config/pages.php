@@ -3,6 +3,12 @@
 return [
     'ids' => ['video', 'photo', 'reels', 'story', 'profile'],
 
+    // About / legal pages (content in lang/{locale}/info.php).
+    'info_ids' => ['about', 'contact', 'privacy', 'terms', 'dmca'],
+
+    // Shown as "Last updated" on the legal pages; change it when you edit them.
+    'legal_updated' => '2026-12-06',
+
     // Locales that have fully written tool-page content. Others fall back to English and are noindex.
     'content_locales' => ['pt', 'en'],
 
@@ -13,6 +19,11 @@ return [
             'reels' => 'instagram-reels-downloader',
             'story' => 'instagram-story-downloader',
             'profile' => 'instagram-profile-downloader',
+            'about' => 'about',
+            'contact' => 'contact',
+            'privacy' => 'privacy-policy',
+            'terms' => 'terms-of-use',
+            'dmca' => 'dmca',
         ],
         'pt' => [
             'video' => 'baixar-videos-instagram',
@@ -20,6 +31,11 @@ return [
             'reels' => 'baixar-reels-instagram',
             'story' => 'baixar-stories-instagram',
             'profile' => 'baixar-perfil-instagram',
+            'about' => 'sobre',
+            'contact' => 'contato',
+            'privacy' => 'politica-de-privacidade',
+            'terms' => 'termos-de-uso',
+            'dmca' => 'dmca',
         ],
     ],
 ];

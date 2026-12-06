@@ -35,6 +35,8 @@ return [
         ],
     ],
 
+    'contact_email' => env('SITE_CONTACT_EMAIL', 'contact@snapinsta.fun'),
+
     'google' => [
         'tag_manager_id' => env('GOOGLE_TAG_MANAGER_ID', 'GTM-NB2JPBZ4'),
         'adsense_client' => env('GOOGLE_ADSENSE_CLIENT', 'ca-pub-2118765549976668'),

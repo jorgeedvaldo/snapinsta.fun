@@ -15,9 +15,21 @@ class ToolPages
         return config("pages.slugs.$locale.$id") ?? config("pages.slugs.en.$id");
     }
 
+    /** @return list<string> about / legal pages */
+    public static function infoIds(): array
+    {
+        return config('pages.info_ids');
+    }
+
+    public static function isInfoPage(string $id): bool
+    {
+        return in_array($id, self::infoIds(), true);
+    }
+
+    /** Resolves a tool or info page id from its slug in the given locale. */
     public static function idForSlug(string $slug, string $locale): ?string
     {
-        foreach (self::ids() as $id) {
+        foreach ([...self::ids(), ...self::infoIds()] as $id) {
             if (self::slug($id, $locale) === $slug) {
                 return $id;
             }

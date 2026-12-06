@@ -12,6 +12,10 @@ class ToolPageController extends Controller
         $id = ToolPages::idForSlug($slug, $locale);
         abort_if($id === null, 404);
 
+        if (ToolPages::isInfoPage($id)) {
+            return view('info', ['id' => $id, 'page' => trans("info.$id", ['email' => config('services.contact_email')])]);
+        }
+
         return view('tool', ['id' => $id, 'page' => trans("pages.$id")]);
     }
 }

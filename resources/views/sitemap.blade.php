@@ -30,6 +30,13 @@
     @endforeach
   </ul>
 
+  <h2>{{ trans('info.nav.about') }}</h2>
+  <ul>
+    @foreach (ToolPages::infoIds() as $infoId)
+      <li><a href="{{ ToolPages::url($infoId, $cur) }}">{{ trans('info.nav.'.$infoId) }}</a></li>
+    @endforeach
+  </ul>
+
   <h2>{{ trans('pages.sitemap_languages') }}</h2>
   <div class="tools">
     @foreach ($locales as $slug => [$name])

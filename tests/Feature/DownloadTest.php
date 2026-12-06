@@ -61,7 +61,7 @@ class DownloadTest extends TestCase
     {
         $this->get('/', ['Accept-Language' => 'ja,en;q=0.5'])->assertRedirect('/ja');
         $this->get('/', ['Accept-Language' => 'zh-TW'])->assertRedirect('/zh-tw');
-        $this->get('/', ['Accept-Language' => 'xx'])->assertRedirect('/pt');
+        $this->get('/', ['Accept-Language' => 'xx'])->assertRedirect('/en');
     }
 
     public function test_all_locales_render_and_rtl(): void
@@ -137,7 +137,7 @@ class DownloadTest extends TestCase
     public function test_unknown_country_falls_back_to_browser_language_then_default(): void
     {
         $this->get('/', ['CF-IPCountry' => 'XX', 'Accept-Language' => 'it'])->assertRedirect('/it');
-        $this->get('/', ['CF-IPCountry' => 'AQ', 'Accept-Language' => 'xx'])->assertRedirect('/pt');
+        $this->get('/', ['CF-IPCountry' => 'AQ', 'Accept-Language' => 'xx'])->assertRedirect('/en');
     }
 
     public function test_chosen_language_is_remembered_over_country(): void

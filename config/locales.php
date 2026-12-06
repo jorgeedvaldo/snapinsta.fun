@@ -2,10 +2,10 @@
 
 // slug => [native name, text direction, <html lang>]
 return [
-    'default' => 'pt',
+    'default' => 'en',
     'supported' => [
-        'pt' => ['Português', 'ltr', 'pt'],
         'en' => ['English', 'ltr', 'en'],
+        'pt' => ['Português', 'ltr', 'pt'],
         'vi' => ['Tiếng Việt', 'ltr', 'vi'],
         'ar' => ['العربية', 'rtl', 'ar'],
         'cs' => ['čeština', 'ltr', 'cs'],
