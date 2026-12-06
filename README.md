@@ -34,3 +34,7 @@ Cada ferramenta tem página própria em `/{idioma}/{slug}` (`config/pages.php`):
 
 Conteúdo em `lang/{pt,en}/pages.php`. Idiomas sem conteúdo traduzido usam o inglês com `noindex`; para ativar um idioma crie `lang/{xx}/pages.php`, adicione o slug em `config/pages.php` e o código em `content_locales`.
 Inclui JSON-LD (FAQPage, HowTo, BreadcrumbList, WebApplication), `hreflang`, `/sitemap.xml` e `/robots.txt`.
+
+## Idioma automático em `/`
+
+`LocaleResolver` escolhe: cookie `lang` (idioma já visitado) → país (cabeçalhos `CF-IPCountry`, `CloudFront-Viewer-Country`, `X-Vercel-IP-Country`, …) → `Accept-Language` → `pt`. Mapa país→idioma em `config/geo.php`. A resposta é um 302 com `Vary`.

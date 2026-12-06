@@ -105,4 +105,29 @@ class DownloadTest extends TestCase
         $this->get('/sitemap.xml')->assertOk()->assertSee('baixar-reels-instagram', false)->assertSee('xhtml:link', false);
         $this->get('/robots.txt')->assertOk()->assertSee('Sitemap:');
     }
+
+    public function test_root_redirects_by_visitor_country(): void
+    {
+        $this->get('/', ['CF-IPCountry' => 'JP'])->assertRedirect('/ja');
+        $this->get('/', ['CloudFront-Viewer-Country' => 'BR'])->assertRedirect('/pt');
+        $this->get('/', ['CF-IPCountry' => 'HK'])->assertRedirect('/zh-tw');
+        $this->get('/', ['CF-IPCountry' => 'EG'])->assertRedirect('/ar');
+    }
+
+    public function test_country_wins_over_browser_language(): void
+    {
+        $this->get('/', ['CF-IPCountry' => 'DE', 'Accept-Language' => 'fr'])->assertRedirect('/de');
+    }
+
+    public function test_unknown_country_falls_back_to_browser_language_then_default(): void
+    {
+        $this->get('/', ['CF-IPCountry' => 'XX', 'Accept-Language' => 'it'])->assertRedirect('/it');
+        $this->get('/', ['CF-IPCountry' => 'AQ', 'Accept-Language' => 'xx'])->assertRedirect('/pt');
+    }
+
+    public function test_chosen_language_is_remembered_over_country(): void
+    {
+        $this->get('/en')->assertCookie('lang', 'en');
+        $this->withCookie('lang', 'en')->get('/', ['CF-IPCountry' => 'JP'])->assertRedirect('/en');
+    }
 }

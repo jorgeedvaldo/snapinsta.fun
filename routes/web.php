@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DownloadController;
 use App\Http\Controllers\ToolPageController;
+use App\Support\LocaleResolver;
 use App\Support\ToolPages;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -12,31 +13,11 @@ $slugs = implode('|', array_map('preg_quote', ToolPages::allSlugs()));
 Route::get('/sitemap.xml', [ToolPageController::class, 'sitemap']);
 Route::get('/robots.txt', [ToolPageController::class, 'robots']);
 
-// "/" -> best language from Accept-Language, else default
-Route::get('/', function (Request $request) {
-    $supported = array_keys(config('locales.supported'));
-    $pick = null;
-    foreach ($request->getLanguages() as $l) {
-        $l = strtolower(str_replace('_', '-', $l));
-        if (in_array($l, $supported, true)) {
-            $pick = $l;
-            break;
-        }
-        if ($l === 'zh-hans') {
-            $pick = 'zh-cn';
-            break;
-        }
-        if ($l === 'zh-hant') {
-            $pick = 'zh-tw';
-            break;
-        }
-        if (in_array($base = explode('-', $l)[0], $supported, true) && $base !== 'zh') {
-            $pick = $base;
-            break;
-        }
-    }
-
-    return redirect()->route('home', ['locale' => $pick ?? config('locales.default')]);
+// "/" -> remembered choice, visitor country, browser language, default (302: it depends on the visitor)
+Route::get('/', function (Request $request, LocaleResolver $resolver) {
+    return redirect()
+        ->route('home', ['locale' => $resolver->resolve($request)])
+        ->header('Vary', 'Cookie, Accept-Language, CF-IPCountry, CloudFront-Viewer-Country, X-Vercel-IP-Country');
 });
 
 Route::get('/{locale}', fn () => view('home'))->where('locale', $locales)->name('home');
