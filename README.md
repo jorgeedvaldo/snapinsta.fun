@@ -9,7 +9,9 @@ php artisan serve   # http://localhost:8000
 php artisan test
 ```
 
-- `app/Services/InstagramService.php` – extrai a mídia via página embed pública (pode quebrar quando o Instagram mudar; ajuste `parseEmbed`).
+- `app/Services/InstagramService.php` – valida o link e tenta os fornecedores de `config/instagram.php` por ordem (`INSTAGRAM_PROVIDERS`).
+- `app/Services/Instagram/DownloadgramProvider.php` – usa o endpoint público do downloadgram.org (serviço de terceiros: pode mudar ou bloquear a qualquer momento).
+- `app/Services/Instagram/EmbedProvider.php` – página embed do Instagram (só funciona a partir de IPs residenciais).
 - `app/Http/Controllers/DownloadController.php` – `/api/extract` e `/api/dl` (proxy só para CDNs do Instagram, `throttle:20,1`).
 - `resources/views/home.blade.php` + `public/assets/` – interface (sem build de frontend).
 

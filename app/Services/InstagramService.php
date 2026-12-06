@@ -2,18 +2,15 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Facades\Http;
+use App\Services\Instagram\MediaProvider;
 use InvalidArgumentException;
 use RuntimeException;
 
 /**
- * Extracts media from PUBLIC Instagram posts/reels via the public embed page.
- * Instagram changes this often; adjust parseEmbed() if it breaks.
+ * Extracts media from PUBLIC Instagram posts/reels, trying the providers in config/instagram.php in order.
  */
 class InstagramService
 {
-    private const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
-
     public function parseShortcode(string $input): ?string
     {
         $host = parse_url(trim($input), PHP_URL_HOST);
@@ -41,7 +38,7 @@ class InstagramService
         }
     }
 
-    /** @return array{code:string,items:array,thumb:?string,caption:string} */
+    /** @return array{code: string, items: list<array{type: string, url: string}>, thumb: ?string, caption: string} */
     public function extract(string $url): array
     {
         $this->rejectUnsupportedTargets($url);
@@ -49,68 +46,26 @@ class InstagramService
         $code = $this->parseShortcode($url)
             ?? throw new InvalidArgumentException(__('e_invalid'));
 
-        $res = Http::withHeaders(['User-Agent' => self::UA, 'Accept-Language' => 'en-US,en;q=0.9'])
-            ->timeout(15)
-            ->get("https://www.instagram.com/p/{$code}/embed/captioned/");
-
-        if ($res->status() === 404) {
-            throw new RuntimeException(__('e_notfound'), 404);
-        }
-        if (! $res->ok()) {
-            throw new RuntimeException(__('e_refused'), 502);
-        }
-
-        $parsed = $this->parseEmbed($res->body());
-        if (! $parsed['items']) {
-            throw new RuntimeException(__('e_nomedia'), 422);
-        }
-
-        return ['code' => $code] + $parsed;
-    }
-
-    public function parseEmbed(string $html): array
-    {
-        $items = [];
-        $add = function (string $type, ?string $url) use (&$items) {
-            if ($url && ! collect($items)->contains('url', $url)) {
-                $items[] = ['type' => $type, 'url' => $url];
+        foreach (config('instagram.providers') as $name) {
+            $class = config('instagram.provider_classes.'.trim($name));
+            if ($class === null) {
+                continue;
             }
-        };
-        $unjson = fn (string $s) => json_decode('"'.$s.'"') ?? $s;
-        $unhtml = fn (string $s) => html_entity_decode($s, ENT_QUOTES | ENT_HTML5);
 
-        if (preg_match_all('/"video_url"\s*:\s*"([^"]+)"/', $html, $m)) {
-            foreach ($m[1] as $v) {
-                $add('video', $unjson($v));
+            /** @var MediaProvider $provider */
+            $provider = app($class);
+            $result = $provider->fetch($code, $url);
+            if ($result === null) {
+                continue;
             }
-        }
-        if (preg_match('/<video[^>]+src="([^"]+)"/i', $html, $m)) {
-            $add('video', $unhtml($m[1]));
-        }
 
-        $thumbs = [];
-        if (preg_match_all('/class="[^"]*EmbeddedMediaImage[^"]*"[^>]*src="([^"]+)"/', $html, $m)) {
-            foreach ($m[1] as $v) {
-                $thumbs[] = $unhtml($v);
-            }
-        }
-        if (preg_match_all('/"display_url"\s*:\s*"([^"]+)"/', $html, $m)) {
-            foreach ($m[1] as $v) {
-                $thumbs[] = $unjson($v);
-            }
-        }
-        if (! $items) {
-            foreach ($thumbs as $t) {
-                $add('image', $t);
+            $result['items'] = array_values(array_filter($result['items'], fn (array $item): bool => $this->isAllowedCdn($item['url'])));
+            if ($result['items']) {
+                return ['code' => $code] + $result;
             }
         }
 
-        $caption = '';
-        if (preg_match('#class="Caption".*?</a>(.*?)<div class="CaptionComments"#s', $html, $m)) {
-            $caption = trim(preg_replace('/\s+/', ' ', $unhtml(strip_tags($m[1]))));
-        }
-
-        return ['items' => $items, 'thumb' => $thumbs[0] ?? null, 'caption' => $caption];
+        throw new RuntimeException(__('e_nomedia'), 422);
     }
 
     /** Only proxy Instagram/Facebook CDNs (prevents SSRF / open proxy). */
