@@ -16,8 +16,24 @@
 <link rel="canonical" href="@yield('canonical')">
 @stack('head')
 <link rel="stylesheet" href="{{ asset('assets/style.css') }}">
+@if ($gtmId = config('services.google.tag_manager_id'))
+<script async src="https://www.googletagmanager.com/gtm.js?id={{ $gtmId }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+</script>
+@endif
+@if ($adsenseClient = config('services.google.adsense_client'))
+<meta name="google-adsense-account" content="{{ $adsenseClient }}">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ $adsenseClient }}" crossorigin="anonymous"></script>
+@endif
 </head>
 <body>
+@if ($gtmId)
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtmId }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+@endif
 <header>
   <a class="logo" href="{{ route('home', $cur) }}">Snap<span>Insta</span>.fun</a>
   <nav aria-label="{{ trans('pages.tools_h') }}">
