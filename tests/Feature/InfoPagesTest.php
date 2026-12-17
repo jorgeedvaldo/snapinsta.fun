@@ -42,6 +42,8 @@ class InfoPagesTest extends TestCase
 
     public function test_info_pages_in_other_languages_fall_back_to_english_and_are_noindex(): void
     {
-        $this->get('/de/about')->assertOk()->assertSee('About SnapInsta.fun')->assertSee('noindex', false);
+        config(['pages.content_locales' => ['en', 'pt']]);
+
+        $this->get(ToolPages::url('about', 'de'))->assertOk()->assertSee('About SnapInsta.fun')->assertSee('noindex', false);
     }
 }

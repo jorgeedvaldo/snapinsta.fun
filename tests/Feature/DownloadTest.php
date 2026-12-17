@@ -106,7 +106,9 @@ class DownloadTest extends TestCase
 
     public function test_untranslated_locale_falls_back_to_english_and_is_noindex(): void
     {
-        $this->get('/de/instagram-video-downloader')->assertOk()->assertSee('noindex', false);
+        config(['pages.content_locales' => ['en', 'pt']]);
+
+        $this->get(ToolPages::url('video', 'de'))->assertOk()->assertSee('noindex', false);
     }
 
     public function test_wrong_slug_for_locale_is_404(): void

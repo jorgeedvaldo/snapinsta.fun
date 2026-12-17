@@ -13,9 +13,33 @@ return [
     'content_updated' => '2026-12-17',
 
     // Locales that have fully written tool-page content. Others fall back to English and are noindex.
-    'content_locales' => ['pt', 'en'],
+    'content_locales' => ['pt', 'en', 'es', 'fr'],
 
     'slugs' => [
+        'fr' => [
+            'video' => 'telecharger-video-instagram',
+            'photo' => 'telecharger-photo-instagram',
+            'reels' => 'telecharger-reels-instagram',
+            'story' => 'telecharger-story-instagram',
+            'profile' => 'telecharger-profil-instagram',
+            'about' => 'a-propos',
+            'contact' => 'contact',
+            'privacy' => 'politique-de-confidentialite',
+            'terms' => 'conditions-d-utilisation',
+            'dmca' => 'dmca',
+        ],
+        'es' => [
+            'video' => 'descargar-videos-instagram',
+            'photo' => 'descargar-fotos-instagram',
+            'reels' => 'descargar-reels-instagram',
+            'story' => 'descargar-historias-instagram',
+            'profile' => 'descargar-perfil-instagram',
+            'about' => 'sobre-nosotros',
+            'contact' => 'contacto',
+            'privacy' => 'politica-de-privacidad',
+            'terms' => 'condiciones-de-uso',
+            'dmca' => 'dmca',
+        ],
         'en' => [
             'video' => 'instagram-video-downloader',
             'photo' => 'instagram-photo-downloader',
