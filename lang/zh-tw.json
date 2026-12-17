@@ -25,5 +25,12 @@
   "e_invalid": "連結無效。請貼上公開的 Instagram 貼文、Reel 或影片連結。",
   "e_notfound": "找不到貼文或貼文為私人。",
   "e_refused": "Instagram 拒絕了請求，請稍後再試。",
-  "e_nomedia": "無法取得媒體。貼文可能為私人，或格式已變更。"
+  "e_nomedia": "無法取得媒體。貼文可能為私人，或格式已變更。",
+  "w_lang": "語言",
+  "w_pages": "頁面",
+  "w_about": "關於 SnapInsta.fun",
+  "w_about_text": "一款免費、獨立的工具，用於儲存公開的 Instagram 影片、照片和 Reels。無需登入，無浮水印，支援 21 種語言。",
+  "byline": "SnapInsta.fun 團隊",
+  "updated": "更新於 :date",
+  "toc": "目錄"
 }

@@ -25,5 +25,12 @@
   "e_invalid": "URL không hợp lệ. Hãy dán liên kết bài đăng, reel hoặc video Instagram công khai.",
   "e_notfound": "Không tìm thấy bài đăng hoặc bài ở chế độ riêng tư.",
   "e_refused": "Instagram từ chối yêu cầu. Vui lòng thử lại sau.",
-  "e_nomedia": "Không thể lấy phương tiện. Bài đăng có thể riêng tư hoặc định dạng đã thay đổi."
+  "e_nomedia": "Không thể lấy phương tiện. Bài đăng có thể riêng tư hoặc định dạng đã thay đổi.",
+  "w_lang": "Ngôn ngữ",
+  "w_pages": "Trang",
+  "w_about": "Giới thiệu SnapInsta.fun",
+  "w_about_text": "Công cụ miễn phí và độc lập để lưu video, ảnh và Reels Instagram công khai. Không cần đăng nhập, không hình mờ, 21 ngôn ngữ.",
+  "byline": "Bởi đội ngũ SnapInsta.fun",
+  "updated": "Cập nhật :date",
+  "toc": "Mục lục"
 }

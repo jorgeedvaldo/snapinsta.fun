@@ -25,5 +25,12 @@
   "e_invalid": "Geçersiz URL. Herkese açık bir Instagram gönderisi, reel veya video bağlantısı yapıştırın.",
   "e_notfound": "Gönderi bulunamadı veya gizli.",
   "e_refused": "Instagram isteği reddetti. Daha sonra tekrar deneyin.",
-  "e_nomedia": "Medya alınamadı. Gönderi gizli olabilir veya biçim değişmiş olabilir."
+  "e_nomedia": "Medya alınamadı. Gönderi gizli olabilir veya biçim değişmiş olabilir.",
+  "w_lang": "Dil",
+  "w_pages": "Sayfalar",
+  "w_about": "SnapInsta.fun Hakkında",
+  "w_about_text": "Herkese açık Instagram videolarını, fotoğraflarını ve Reels'lerini kaydetmek için ücretsiz ve bağımsız bir araç. Giriş yok, filigran yok, 21 dil.",
+  "byline": "SnapInsta.fun ekibi",
+  "updated": "Güncellendi: :date",
+  "toc": "İçindekiler"
 }

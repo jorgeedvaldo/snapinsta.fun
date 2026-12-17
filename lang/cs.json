@@ -25,5 +25,12 @@
   "e_invalid": "Neplatná URL. Vložte odkaz na veřejný příspěvek, reel nebo video z Instagramu.",
   "e_notfound": "Příspěvek nenalezen nebo je soukromý.",
   "e_refused": "Instagram požadavek odmítl. Zkuste to později.",
-  "e_nomedia": "Média se nepodařilo získat. Příspěvek může být soukromý nebo se změnil formát."
+  "e_nomedia": "Média se nepodařilo získat. Příspěvek může být soukromý nebo se změnil formát.",
+  "w_lang": "Jazyk",
+  "w_pages": "Stránky",
+  "w_about": "O SnapInsta.fun",
+  "w_about_text": "Bezplatný nezávislý nástroj pro ukládání veřejných videí, fotek a Reels z Instagramu. Bez přihlášení, bez vodoznaku, ve 21 jazycích.",
+  "byline": "Tým SnapInsta.fun",
+  "updated": "Aktualizováno :date",
+  "toc": "Obsah"
 }

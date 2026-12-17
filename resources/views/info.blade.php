@@ -2,6 +2,7 @@
 
 @php
     use App\Support\ToolPages;
+    use Illuminate\Support\Carbon;
     $cur = app()->getLocale();
     $plainPage = true;
     $canonical = ToolPages::url($id, $cur);
@@ -10,8 +11,9 @@
 @section('title', $page['title'])
 @section('description', $page['desc'])
 @section('canonical', $canonical)
+@section('breadcrumb', $page['h1'])
 @section('h1', $page['h1'])
-@section('sub', in_array($id, ['privacy', 'terms', 'dmca'], true) ? trans('info.updated', ['date' => \Illuminate\Support\Carbon::parse(config('pages.legal_updated'))->locale($cur)->isoFormat('LL')]) : '')
+@section('sub', in_array($id, ['privacy', 'terms', 'dmca'], true) ? trans('info.updated', ['date' => Carbon::parse(config('pages.legal_updated'))->locale($cur)->isoFormat('LL')]) : '')
 
 @push('head')
 @unless (ToolPages::hasContent($cur))
@@ -24,16 +26,10 @@
 @endpush
 
 @section('content')
-<article class="how">
-  <nav class="crumbs" aria-label="breadcrumb">
-    <a href="{{ route('home', $cur) }}">{{ trans('pages.home') }}</a> › <span>{{ $page['h1'] }}</span>
-  </nav>
-
   @foreach ($page['sections'] as [$heading, $paragraphs])
     <h2>{{ $heading }}</h2>
     @foreach ($paragraphs as $paragraph)<p>{{ $paragraph }}</p>@endforeach
   @endforeach
 
-  <p class="legal"><a href="mailto:{{ config('services.contact_email') }}">{{ config('services.contact_email') }}</a></p>
-</article>
+  <p class="well well-sm"><a href="mailto:{{ config('services.contact_email') }}">{{ config('services.contact_email') }}</a></p>
 @endsection

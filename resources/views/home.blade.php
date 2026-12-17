@@ -25,27 +25,25 @@
 @endpush
 
 @section('content')
-<section class="how">
   <h2>{{ trans('pages.home_h') }}</h2>
-  <div class="tools">
+  <div class="list-group">
     @foreach (ToolPages::ids() as $tid)
-      <a class="tool" href="{{ ToolPages::url($tid, $cur) }}">
-        <strong>{{ trans('pages.'.$tid.'.h1') }}</strong>
-        <span>{{ trans('pages.'.$tid.'.sub') }}</span>
+      <a class="list-group-item" href="{{ ToolPages::url($tid, $cur) }}">
+        <h3 class="list-group-item-heading">{{ trans('pages.'.$tid.'.h1') }}</h3>
+        <p class="list-group-item-text">{{ trans('pages.'.$tid.'.sub') }}</p>
       </a>
     @endforeach
   </div>
 
   @if ($isRich)
     @include('partials.page-content')
-    <p class="legal">{{ trans('pages.legal') }}</p>
+    <p class="alert alert-info">{{ trans('pages.legal') }}</p>
   @else
     <h2>{{ __('how') }}</h2>
     <ol><li>{{ __('s1') }}</li><li>{{ __('s2') }}</li><li>{{ __('s3') }}</li></ol>
     <h2>{{ __('faq') }}</h2>
-    <details><summary>{{ __('q1') }}</summary><p>{{ __('a1') }}</p></details>
-    <details><summary>{{ __('q2') }}</summary><p>{{ __('a2') }}</p></details>
-    <details><summary>{{ __('q3') }}</summary><p>{{ __('a3') }}</p></details>
+    <h3>{{ __('q1') }}</h3><p>{{ __('a1') }}</p>
+    <h3>{{ __('q2') }}</h3><p>{{ __('a2') }}</p>
+    <h3>{{ __('q3') }}</h3><p>{{ __('a3') }}</p>
   @endif
-</section>
 @endsection

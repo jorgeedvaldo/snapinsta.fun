@@ -44,12 +44,15 @@ class SitemapTest extends TestCase
 
         $alternates = $xml->url[1]->children('http://www.w3.org/1999/xhtml')->link;
         $hreflangs = array_map(fn ($link) => (string) $link->attributes()['hreflang'], iterator_to_array($alternates, false));
-        $this->assertSame(['pt', 'en', 'x-default'], $hreflangs);
+        $expected = array_map(fn ($locale) => config("locales.supported.$locale.2"), config('pages.content_locales'));
+        $this->assertSame([...$expected, 'x-default'], $hreflangs);
         $this->assertNotEmpty((string) $xml->url[0]->lastmod);
     }
 
     public function test_language_without_content_lists_only_its_home_page(): void
     {
+        config(['pages.content_locales' => ['en', 'pt']]);
+
         $xml = simplexml_load_string($this->get('/sitemap-de.xml')->assertOk()->getContent());
 
         $this->assertCount(1, $xml->url);

@@ -25,5 +25,12 @@
   "e_invalid": "链接无效。请粘贴公开的 Instagram 帖子、Reel 或视频链接。",
   "e_notfound": "未找到帖子或帖子为私密。",
   "e_refused": "Instagram 拒绝了请求，请稍后再试。",
-  "e_nomedia": "无法获取媒体。帖子可能为私密，或格式已更改。"
+  "e_nomedia": "无法获取媒体。帖子可能为私密，或格式已更改。",
+  "w_lang": "语言",
+  "w_pages": "页面",
+  "w_about": "关于 SnapInsta.fun",
+  "w_about_text": "一款免费、独立的工具，用于保存公开的 Instagram 视频、照片和 Reels。无需登录，无水印，支持 21 种语言。",
+  "byline": "SnapInsta.fun 团队",
+  "updated": "更新于 :date",
+  "toc": "目录"
 }

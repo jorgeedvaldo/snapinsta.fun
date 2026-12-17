@@ -76,7 +76,7 @@ class DownloadTest extends TestCase
     public function test_error_is_translated(): void
     {
         $this->getJson('/api/extract?lang=de&url=https://example.com/x')
-            ->assertStatus(400)->assertJsonPath('error', 'Ungültige URL. Füge den Link eines öffentlichen Instagram-Beitrags, Reels oder Videos ein.');
+            ->assertStatus(400)->assertJsonPath('error', 'Ungültige URL. Fügen Sie den Link eines öffentlichen Instagram-Beitrags, Reels oder Videos ein.');
     }
 
     public function test_translation_files_are_complete(): void
@@ -106,7 +106,9 @@ class DownloadTest extends TestCase
 
     public function test_untranslated_locale_falls_back_to_english_and_is_noindex(): void
     {
-        $this->get('/de/instagram-video-downloader')->assertOk()->assertSee('noindex', false);
+        config(['pages.content_locales' => ['en', 'pt']]);
+
+        $this->get(ToolPages::url('video', 'de'))->assertOk()->assertSee('noindex', false);
     }
 
     public function test_wrong_slug_for_locale_is_404(): void

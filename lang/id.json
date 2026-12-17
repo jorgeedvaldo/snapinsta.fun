@@ -25,5 +25,12 @@
   "e_invalid": "URL tidak valid. Tempel tautan postingan, reel, atau video Instagram publik.",
   "e_notfound": "Postingan tidak ditemukan atau privat.",
   "e_refused": "Instagram menolak permintaan. Coba lagi nanti.",
-  "e_nomedia": "Tidak dapat mengambil media. Postingan mungkin privat atau formatnya berubah."
+  "e_nomedia": "Tidak dapat mengambil media. Postingan mungkin privat atau formatnya berubah.",
+  "w_lang": "Bahasa",
+  "w_pages": "Halaman",
+  "w_about": "Tentang SnapInsta.fun",
+  "w_about_text": "Alat gratis dan independen untuk menyimpan video, foto, dan Reels Instagram publik. Tanpa login, tanpa watermark, dalam 21 bahasa.",
+  "byline": "Oleh tim SnapInsta.fun",
+  "updated": "Diperbarui :date",
+  "toc": "Daftar isi"
 }
