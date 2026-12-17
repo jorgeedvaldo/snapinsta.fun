@@ -13,9 +13,21 @@ return [
     'content_updated' => '2026-12-17',
 
     // Locales that have fully written tool-page content. Others fall back to English and are noindex.
-    'content_locales' => ['pt', 'en', 'es', 'fr', 'de', 'it'],
+    'content_locales' => ['pt', 'en', 'es', 'fr', 'de', 'it', 'id', 'ru'],
 
     'slugs' => [
+        'id' => [
+            'video' => 'download-video-instagram',
+            'photo' => 'download-foto-instagram',
+            'reels' => 'download-reels-instagram',
+            'story' => 'download-story-instagram',
+            'profile' => 'download-profil-instagram',
+            'about' => 'tentang-kami',
+            'contact' => 'kontak',
+            'privacy' => 'kebijakan-privasi',
+            'terms' => 'syarat-penggunaan',
+            'dmca' => 'dmca',
+        ],
         'it' => [
             'video' => 'scaricare-video-instagram',
             'photo' => 'scaricare-foto-instagram',
