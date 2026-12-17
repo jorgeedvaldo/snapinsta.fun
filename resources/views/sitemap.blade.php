@@ -4,24 +4,21 @@
     use App\Support\ToolPages;
     $locales = config('locales.supported');
     $cur = app()->getLocale();
+    $plainPage = true;
 @endphp
 
 @section('title', trans('pages.sitemap').' – SnapInsta.fun')
 @section('description', __('desc'))
 @section('canonical', route('sitemap.page', $cur))
+@section('breadcrumb', trans('pages.sitemap'))
 @section('h1', trans('pages.sitemap'))
-@section('sub', __('sub'))
+@section('sub', '')
 
 @push('head')
 <meta name="robots" content="noindex,follow">
 @endpush
 
 @section('content')
-<article class="how">
-  <nav class="crumbs" aria-label="breadcrumb">
-    <a href="{{ route('home', $cur) }}">{{ trans('pages.home') }}</a> › <span>{{ trans('pages.sitemap') }}</span>
-  </nav>
-
   <h2>{{ trans('pages.tools_h') }}</h2>
   <ul>
     <li><a href="{{ route('home', $cur) }}">{{ __('h1') }}</a></li>
@@ -38,13 +35,12 @@
   </ul>
 
   <h2>{{ trans('pages.sitemap_languages') }}</h2>
-  <div class="tools">
+  <ul class="list-inline language-list">
     @foreach ($locales as $slug => [$name])
       @continue($slug === $cur)
-      <a class="tool" href="{{ route('home', $slug) }}" lang="{{ $locales[$slug][2] }}"><strong>{{ $name }}</strong></a>
+      <li><a href="{{ route('home', $slug) }}" lang="{{ $locales[$slug][2] }}">{{ $name }}</a></li>
     @endforeach
-  </div>
+  </ul>
 
-  <p class="legal"><a href="{{ route('sitemap.index') }}">XML Sitemap</a></p>
-</article>
+  <p><a href="{{ route('sitemap.index') }}">XML Sitemap</a></p>
 @endsection

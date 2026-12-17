@@ -25,5 +25,12 @@
   "e_invalid": "Ungültige URL. Füge den Link eines öffentlichen Instagram-Beitrags, Reels oder Videos ein.",
   "e_notfound": "Beitrag nicht gefunden oder privat.",
   "e_refused": "Instagram hat die Anfrage abgelehnt. Versuche es später erneut.",
-  "e_nomedia": "Medien konnten nicht abgerufen werden. Der Beitrag ist evtl. privat oder das Format hat sich geändert."
+  "e_nomedia": "Medien konnten nicht abgerufen werden. Der Beitrag ist evtl. privat oder das Format hat sich geändert.",
+  "w_lang": "Sprache",
+  "w_pages": "Seiten",
+  "w_about": "Über SnapInsta.fun",
+  "w_about_text": "Ein kostenloses, unabhängiges Tool zum Speichern öffentlicher Instagram-Videos, -Fotos und Reels. Ohne Login, ohne Wasserzeichen, in 21 Sprachen.",
+  "byline": "Vom SnapInsta.fun-Team",
+  "updated": "Aktualisiert am :date",
+  "toc": "Inhalt"
 }

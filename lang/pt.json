@@ -25,5 +25,12 @@
   "e_invalid": "URL inválido. Cole o link de um post, reel ou vídeo público do Instagram.",
   "e_notfound": "Post não encontrado ou privado.",
   "e_refused": "O Instagram recusou o pedido. Tente novamente mais tarde.",
-  "e_nomedia": "Não foi possível obter a mídia. O post pode ser privado ou o formato mudou."
+  "e_nomedia": "Não foi possível obter a mídia. O post pode ser privado ou o formato mudou.",
+  "w_lang": "Idioma",
+  "w_pages": "Páginas",
+  "w_about": "Sobre o SnapInsta.fun",
+  "w_about_text": "Uma ferramenta gratuita e independente para salvar vídeos, fotos e Reels públicos do Instagram. Sem login, sem marca d’água, em 21 idiomas.",
+  "byline": "Pela equipe do SnapInsta.fun",
+  "updated": "Atualizado em :date",
+  "toc": "Índice"
 }

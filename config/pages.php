@@ -9,6 +9,9 @@ return [
     // Shown as "Last updated" on the legal pages; change it when you edit them.
     'legal_updated' => '2026-12-06',
 
+    // Shown as "Updated" under the title of the home and tool pages.
+    'content_updated' => '2026-12-17',
+
     // Locales that have fully written tool-page content. Others fall back to English and are noindex.
     'content_locales' => ['pt', 'en'],
 

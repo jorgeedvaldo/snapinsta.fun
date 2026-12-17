@@ -25,5 +25,12 @@
   "e_invalid": "URL invalid. Lipește linkul unei postări, reel sau video public de pe Instagram.",
   "e_notfound": "Postarea nu a fost găsită sau este privată.",
   "e_refused": "Instagram a refuzat cererea. Încearcă din nou mai târziu.",
-  "e_nomedia": "Nu s-a putut obține media. Postarea poate fi privată sau formatul s-a schimbat."
+  "e_nomedia": "Nu s-a putut obține media. Postarea poate fi privată sau formatul s-a schimbat.",
+  "w_lang": "Limbă",
+  "w_pages": "Pagini",
+  "w_about": "Despre SnapInsta.fun",
+  "w_about_text": "Un instrument gratuit și independent pentru salvarea videoclipurilor, fotografiilor și Reels publice de pe Instagram. Fără autentificare, fără filigran, în 21 de limbi.",
+  "byline": "De echipa SnapInsta.fun",
+  "updated": "Actualizat :date",
+  "toc": "Cuprins"
 }

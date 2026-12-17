@@ -10,6 +10,7 @@
 @section('title', $page['title'])
 @section('description', $page['desc'])
 @section('canonical', $canonical)
+@section('breadcrumb', $page['h1'])
 @section('h1', $page['h1'])
 @section('sub', $page['sub'])
 
@@ -25,24 +26,18 @@
 @endpush
 
 @section('content')
-<article class="how">
-  <nav class="crumbs" aria-label="breadcrumb">
-    <a href="{{ route('home', $cur) }}">{{ trans('pages.home') }}</a> › <span>{{ $page['h1'] }}</span>
-  </nav>
-
   @include('partials.page-content')
 
   <h2>{{ trans('pages.related_h') }}</h2>
-  <div class="tools">
+  <div class="list-group">
     @foreach (ToolPages::ids() as $tid)
       @continue($tid === $id)
-      <a class="tool" href="{{ ToolPages::url($tid, $cur) }}">
-        <strong>{{ trans('pages.'.$tid.'.h1') }}</strong>
-        <span>{{ trans('pages.'.$tid.'.sub') }}</span>
+      <a class="list-group-item" href="{{ ToolPages::url($tid, $cur) }}">
+        <h3 class="list-group-item-heading">{{ trans('pages.'.$tid.'.h1') }}</h3>
+        <p class="list-group-item-text">{{ trans('pages.'.$tid.'.sub') }}</p>
       </a>
     @endforeach
   </div>
 
-  <p class="legal">{{ trans('pages.legal') }}</p>
-</article>
+  <p class="alert alert-info">{{ trans('pages.legal') }}</p>
 @endsection

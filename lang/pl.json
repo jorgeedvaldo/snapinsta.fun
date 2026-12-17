@@ -25,5 +25,12 @@
   "e_invalid": "Nieprawidłowy URL. Wklej link do publicznego posta, reela lub filmu z Instagrama.",
   "e_notfound": "Nie znaleziono posta lub jest prywatny.",
   "e_refused": "Instagram odrzucił żądanie. Spróbuj ponownie później.",
-  "e_nomedia": "Nie udało się pobrać mediów. Post może być prywatny lub format się zmienił."
+  "e_nomedia": "Nie udało się pobrać mediów. Post może być prywatny lub format się zmienił.",
+  "w_lang": "Język",
+  "w_pages": "Strony",
+  "w_about": "O SnapInsta.fun",
+  "w_about_text": "Darmowe, niezależne narzędzie do zapisywania publicznych filmów, zdjęć i Reels z Instagrama. Bez logowania, bez znaku wodnego, w 21 językach.",
+  "byline": "Zespół SnapInsta.fun",
+  "updated": "Zaktualizowano :date",
+  "toc": "Spis treści"
 }

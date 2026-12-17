@@ -14,14 +14,15 @@ form.onsubmit = async (e) => {
     if (!r.ok) throw new Error(d.error || (d.errors && Object.values(d.errors)[0][0]) || 'Erro');
     msg.textContent = '';
     d.items.forEach((it, i) => {
-      const card = document.createElement('div'); card.className = 'card';
+      const col = document.createElement('div'); col.className = 'col-sm-6';
+      const card = document.createElement('div'); card.className = 'thumbnail';
       const media = document.createElement(it.type === 'video' ? 'video' : 'img');
       media.src = it.url; media.referrerPolicy = 'no-referrer';
       if (it.type === 'video') { media.controls = true; media.poster = d.thumb || ''; media.preload = 'none'; }
-      const a = document.createElement('a'); a.className = 'btn';
+      const a = document.createElement('a'); a.className = 'btn btn-success btn-block';
       a.href = form.dataset.dl + '?name=' + encodeURIComponent(d.code + '-' + (i + 1)) + '&url=' + encodeURIComponent(it.url);
       a.textContent = it.type === 'video' ? form.dataset.video : form.dataset.photo;
-      card.append(media, a); result.append(card);
+      card.append(media, a); col.append(card); result.append(col);
     });
   } catch (err) { msg.textContent = err.message; }
   go.disabled = false;
