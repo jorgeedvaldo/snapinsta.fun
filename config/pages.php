@@ -13,9 +13,33 @@ return [
     'content_updated' => '2026-12-17',
 
     // Locales that have fully written tool-page content. Others fall back to English and are noindex.
-    'content_locales' => ['pt', 'en', 'es', 'fr', 'de', 'it', 'id', 'ru', 'ja', 'ko', 'tr', 'pl', 'vi', 'ar', 'hi', 'th'],
+    'content_locales' => ['pt', 'en', 'es', 'fr', 'de', 'it', 'id', 'ru', 'ja', 'ko', 'tr', 'pl', 'vi', 'ar', 'hi', 'th', 'cs', 'ro'],
 
     'slugs' => [
+        'ro' => [
+            'video' => 'descarca-video-instagram',
+            'photo' => 'descarca-poze-instagram',
+            'reels' => 'descarca-reels-instagram',
+            'story' => 'descarca-story-instagram',
+            'profile' => 'descarca-profil-instagram',
+            'about' => 'despre-noi',
+            'contact' => 'contact',
+            'privacy' => 'politica-de-confidentialitate',
+            'terms' => 'termeni-si-conditii',
+            'dmca' => 'dmca',
+        ],
+        'cs' => [
+            'video' => 'stahnout-video-instagram',
+            'photo' => 'stahnout-fotky-instagram',
+            'reels' => 'stahnout-reels-instagram',
+            'story' => 'stahnout-pribehy-instagram',
+            'profile' => 'stahnout-profil-instagram',
+            'about' => 'o-nas',
+            'contact' => 'kontakt',
+            'privacy' => 'zasady-ochrany-osobnich-udaju',
+            'terms' => 'podminky-pouziti',
+            'dmca' => 'dmca',
+        ],
         'vi' => [
             'video' => 'tai-video-instagram',
             'photo' => 'tai-anh-instagram',

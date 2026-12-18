@@ -44,6 +44,6 @@ class InfoPagesTest extends TestCase
     {
         config(['pages.content_locales' => ['en', 'pt']]);
 
-        $this->get(ToolPages::url('about', 'cs'))->assertOk()->assertSee('About SnapInsta.fun')->assertSee('noindex', false);
+        $this->get(ToolPages::url('about', 'uk'))->assertOk()->assertSee('About SnapInsta.fun')->assertSee('noindex', false);
     }
 }
