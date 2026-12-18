@@ -13,9 +13,21 @@ return [
     'content_updated' => '2026-12-17',
 
     // Locales that have fully written tool-page content. Others fall back to English and are noindex.
-    'content_locales' => ['pt', 'en', 'es', 'fr', 'de', 'it', 'id', 'ru', 'ja', 'ko', 'tr', 'pl'],
+    'content_locales' => ['pt', 'en', 'es', 'fr', 'de', 'it', 'id', 'ru', 'ja', 'ko', 'tr', 'pl', 'vi', 'ar'],
 
     'slugs' => [
+        'vi' => [
+            'video' => 'tai-video-instagram',
+            'photo' => 'tai-anh-instagram',
+            'reels' => 'tai-reels-instagram',
+            'story' => 'tai-story-instagram',
+            'profile' => 'tai-profile-instagram',
+            'about' => 'gioi-thieu',
+            'contact' => 'lien-he',
+            'privacy' => 'chinh-sach-bao-mat',
+            'terms' => 'dieu-khoan-su-dung',
+            'dmca' => 'dmca',
+        ],
         'pl' => [
             'video' => 'pobierz-wideo-instagram',
             'photo' => 'pobierz-zdjecia-instagram',
