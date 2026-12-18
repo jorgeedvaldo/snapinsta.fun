@@ -13,7 +13,7 @@ return [
     'content_updated' => '2026-12-17',
 
     // Locales that have fully written tool-page content. Others fall back to English and are noindex.
-    'content_locales' => ['pt', 'en', 'es', 'fr', 'de', 'it', 'id', 'ru', 'ja', 'ko', 'tr', 'pl', 'vi', 'ar', 'hi', 'th', 'cs', 'ro'],
+    'content_locales' => ['pt', 'en', 'es', 'fr', 'de', 'it', 'id', 'ru', 'ja', 'ko', 'tr', 'pl', 'vi', 'ar', 'hi', 'th', 'cs', 'ro', 'uk', 'zh-cn', 'zh-tw'],
 
     'slugs' => [
         'ro' => [
