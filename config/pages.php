@@ -13,9 +13,33 @@ return [
     'content_updated' => '2026-12-17',
 
     // Locales that have fully written tool-page content. Others fall back to English and are noindex.
-    'content_locales' => ['pt', 'en', 'es', 'fr', 'de', 'it', 'id', 'ru', 'ja', 'ko'],
+    'content_locales' => ['pt', 'en', 'es', 'fr', 'de', 'it', 'id', 'ru', 'ja', 'ko', 'tr', 'pl'],
 
     'slugs' => [
+        'pl' => [
+            'video' => 'pobierz-wideo-instagram',
+            'photo' => 'pobierz-zdjecia-instagram',
+            'reels' => 'pobierz-reels-instagram',
+            'story' => 'pobierz-relacje-instagram',
+            'profile' => 'pobierz-profil-instagram',
+            'about' => 'o-nas',
+            'contact' => 'kontakt',
+            'privacy' => 'polityka-prywatnosci',
+            'terms' => 'regulamin',
+            'dmca' => 'dmca',
+        ],
+        'tr' => [
+            'video' => 'instagram-video-indir',
+            'photo' => 'instagram-fotograf-indir',
+            'reels' => 'instagram-reels-indir',
+            'story' => 'instagram-hikaye-indir',
+            'profile' => 'instagram-profil-indir',
+            'about' => 'hakkimizda',
+            'contact' => 'iletisim',
+            'privacy' => 'gizlilik-politikasi',
+            'terms' => 'kullanim-kosullari',
+            'dmca' => 'dmca',
+        ],
         'id' => [
             'video' => 'download-video-instagram',
             'photo' => 'download-foto-instagram',
