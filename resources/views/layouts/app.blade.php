@@ -18,6 +18,11 @@
 <title>@yield('title')</title>
 <meta name="description" content="@yield('description')">
 <link rel="canonical" href="@yield('canonical')">
+<link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
+<link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+<link rel="manifest" href="{{ asset('site.webmanifest') }}">
+<meta name="theme-color" content="#21759b">
 @stack('head')
 <link rel="stylesheet" href="{{ asset('assets/bootstrap-3.4.1.min.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/style.css') }}">
