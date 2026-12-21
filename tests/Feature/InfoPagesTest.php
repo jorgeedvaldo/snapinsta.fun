@@ -27,11 +27,13 @@ class InfoPagesTest extends TestCase
         $this->get('/pt/politica-de-privacidade')->assertOk()->assertSee('help@example.com')->assertDontSee(':email');
     }
 
-    public function test_privacy_policy_discloses_adsense_cookies(): void
+    public function test_privacy_policy_discloses_adsense_cookies_in_every_content_locale(): void
     {
-        $this->get('/en/privacy-policy')->assertOk()
-            ->assertSee('Google AdSense')
-            ->assertSee('adssettings.google.com');
+        foreach (config('pages.content_locales') as $locale) {
+            $this->get(ToolPages::url('privacy', $locale))->assertOk()
+                ->assertSee('Google AdSense')
+                ->assertSee('adssettings.google.com');
+        }
     }
 
     public function test_footer_links_to_info_pages(): void
@@ -40,10 +42,10 @@ class InfoPagesTest extends TestCase
         $this->get('/pt')->assertSee(url('/pt/termos-de-uso'), false);
     }
 
-    public function test_info_pages_in_other_languages_fall_back_to_english_and_are_noindex(): void
+    public function test_info_pages_outside_content_locales_are_noindex(): void
     {
         config(['pages.content_locales' => ['en', 'pt']]);
 
-        $this->get(ToolPages::url('about', 'ar'))->assertOk()->assertSee('About SnapInsta.fun')->assertSee('noindex', false);
+        $this->get(ToolPages::url('about', 'uk'))->assertOk()->assertSee('Про SnapInsta.fun')->assertSee('noindex', false);
     }
 }
