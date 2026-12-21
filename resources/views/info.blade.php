@@ -31,5 +31,9 @@
     @foreach ($paragraphs as $paragraph)<p>{{ $paragraph }}</p>@endforeach
   @endforeach
 
+  @if ($id === 'contact')
+    @include('partials.contact-form')
+  @endif
+
   <p class="well well-sm"><a href="mailto:{{ config('services.contact_email') }}">{{ config('services.contact_email') }}</a></p>
 @endsection
