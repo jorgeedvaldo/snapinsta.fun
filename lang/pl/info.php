@@ -73,6 +73,9 @@ return [
                 'Jak każdy serwis internetowy, nasze serwery otrzymują przy każdym żądaniu dane techniczne: adres IP, typ przeglądarki, urządzenie, język, stronę odsyłającą i czas żądania. Wykorzystujemy je wyłącznie do wyświetlania stron, zapobiegania nadużyciom (np. ograniczając liczbę żądań na minutę) i naprawiania błędów. Logi serwera są przechowywane przez krótki czas, a następnie usuwane.',
                 'Gdy wklejasz link, trafia on na nasz serwer i — w celu odnalezienia plików multimedialnych — może zostać przekazany do Instagrama i zewnętrznych usług wyszukiwania. Udostępniany jest wyłącznie publiczny link do posta — nigdy informacje identyfikujące Cię poza samym żądaniem technicznym.',
             ]],
+            ['Formularz kontaktowy', [
+                'Jeśli piszesz do nas przez formularz kontaktowy, otrzymujemy podane przez Ciebie imię, adres e-mail, temat i wiadomość. Używamy ich wyłącznie do udzielenia odpowiedzi, nie publikujemy ich ani nie sprzedajemy i przechowujemy tylko tak długo, jak wymaga tego obsługa zgłoszenia.',
+            ]],
             ['Pliki cookie', [
                 'Używamy niewielu plików cookie. Niezbędne: plik cookie sesji i token bezpieczeństwa wymagane przez nasz framework oraz plik cookie „lang”, który zapamiętuje wybrany język (ważny rok). Analityczne: ustawiane przez Google Analytics za pośrednictwem Google Tag Manager w celu liczenia odwiedzin i zrozumienia sposobu korzystania z serwisu. Reklamowe: ustawiane przez Google AdSense i jego partnerów w celu wyświetlania i mierzenia reklam.',
                 'Możesz usunąć lub zablokować pliki cookie w ustawieniach przeglądarki. Zablokowanie niezbędnych plików cookie może wpłynąć na działanie serwisu.',

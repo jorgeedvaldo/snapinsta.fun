@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Support\Guides;
 use Tests\TestCase;
 
 class SitemapTest extends TestCase
@@ -40,6 +41,8 @@ class SitemapTest extends TestCase
             url('/pt/politica-de-privacidade'),
             url('/pt/termos-de-uso'),
             url('/pt/dmca'),
+            url('/pt/guias'),
+            ...array_map(fn ($id) => Guides::url($id, 'pt'), Guides::ids()),
         ], $locations);
 
         $alternates = $xml->url[1]->children('http://www.w3.org/1999/xhtml')->link;

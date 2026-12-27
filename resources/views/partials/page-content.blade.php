@@ -1,7 +1,8 @@
 {{-- Rich page body shared by the home page and the tool pages. Expects $page (array). --}}
 @php
     $sections = [['how', trans('pages.how_h')]];
-    if ($page['devices'] ?? false) {
+    $isHome = request()->routeIs('home');
+    if ($isHome && ($page['devices'] ?? false)) {
         $sections[] = ['devices', trans('pages.devices_h')];
     }
     $sections[] = ['features', trans('pages.features_h')];
@@ -17,21 +18,22 @@
   <p @class(['lead' => $index === 0])>{{ $paragraph }}</p>
 @endforeach
 
-<nav class="toc panel panel-default" aria-label="{{ __('toc') }}">
-  <div class="panel-heading"><strong>{{ __('toc') }}</strong></div>
-  <div class="panel-body">
-    <ol>
-      @foreach ($sections as [$anchor, $heading])
-        <li><a href="#{{ $anchor }}">{{ $heading }}</a></li>
-      @endforeach
-    </ol>
-  </div>
+<nav class="toc" aria-label="{{ __('toc') }}">
+  <strong>{{ __('toc') }}</strong>
+  <ol>
+    @foreach ($sections as [$anchor, $heading])
+      <li><a href="#{{ $anchor }}">{{ $heading }}</a></li>
+    @endforeach
+  </ol>
 </nav>
 
 <h2 id="how">{{ trans('pages.how_h') }}</h2>
 <ol>@foreach ($page['steps'] as $step)<li>{{ $step }}</li>@endforeach</ol>
 
-@if ($page['devices'] ?? false)
+{{-- The device guides are identical for every tool, so they live on the home page only. --}}
+@if (($page['devices'] ?? false) && ! $isHome)
+  <p><a href="{{ route('home', app()->getLocale()) }}#devices">{{ trans('pages.devices_h') }}</a></p>
+@elseif ($page['devices'] ?? false)
   <h2 id="devices">{{ trans('pages.devices_h') }}</h2>
   @foreach (trans('pages.devices') as [$device, $deviceSteps])
     <h3>{{ $device }}</h3>

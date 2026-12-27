@@ -51,5 +51,7 @@
   "form_e_email": "Introdu o adresă de e-mail validă ca să îți putem răspunde.",
   "form_e_topic": "Alege un subiect.",
   "form_e_message": "Scrie un mesaj de cel puțin 10 caractere (maximum 5.000).",
-  "form_e_rate": "Ai trimis mai multe mesaje într-un timp scurt. Așteaptă câteva minute și încearcă din nou."
+  "form_e_rate": "Ai trimis mai multe mesaje într-un timp scurt. Așteaptă câteva minute și încearcă din nou.",
+  "nf_h": "Pagina nu a fost găsită",
+  "nf_text": "Pagina pe care o cauți nu există sau a fost mutată. Aceste linkuri te pot ajuta:"
 }

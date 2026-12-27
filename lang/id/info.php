@@ -73,6 +73,9 @@ return [
                 'Seperti setiap situs web, server kami menerima data teknis pada setiap permintaan: alamat IP, jenis browser, perangkat, bahasa, halaman perujuk, dan waktu permintaan. Kami menggunakannya hanya untuk menampilkan halaman, mencegah penyalahgunaan (misalnya membatasi jumlah permintaan per menit), dan memperbaiki kesalahan. Log server disimpan dalam waktu singkat lalu dihapus.',
                 'Saat Anda menempelkan tautan, tautan itu dikirim ke server kami dan, untuk menemukan file media, dapat diteruskan ke Instagram dan layanan pencarian pihak ketiga. Hanya tautan postingan publik yang dibagikan — tidak pernah informasi yang mengidentifikasi Anda di luar permintaan teknis itu sendiri.',
             ]],
+            ['Formulir kontak', [
+                'Jika Anda menulis kepada kami melalui formulir kontak, kami menerima nama, alamat email, subjek, dan pesan yang Anda masukkan. Kami menggunakannya hanya untuk membalas Anda, tidak memublikasikan atau menjualnya, dan menyimpannya hanya selama diperlukan untuk menangani permintaan Anda.',
+            ]],
             ['Cookie', [
                 'Kami menggunakan sedikit cookie. Cookie penting: cookie sesi dan token keamanan yang dibutuhkan framework kami, serta cookie “lang” yang mengingat bahasa pilihan Anda (berlaku satu tahun). Cookie pengukuran: dipasang oleh Google Analytics melalui Google Tag Manager untuk menghitung kunjungan dan memahami penggunaan situs. Cookie iklan: dipasang oleh Google AdSense dan mitranya untuk menampilkan dan mengukur iklan.',
                 'Anda dapat menghapus atau memblokir cookie di pengaturan browser. Memblokir cookie penting dapat memengaruhi cara kerja situs.',

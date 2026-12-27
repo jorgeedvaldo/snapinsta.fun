@@ -73,6 +73,9 @@ return [
                 'Comme tout site web, nos serveurs reçoivent des données techniques à chaque requête : adresse IP, type de navigateur, appareil, langue, page de provenance et heure de la requête. Nous les utilisons uniquement pour afficher les pages, prévenir les abus (par exemple en limitant le nombre de requêtes par minute) et corriger les erreurs. Les journaux du serveur sont conservés peu de temps, puis supprimés.',
                 'Lorsque vous collez un lien, il est envoyé à notre serveur et peut être transmis à Instagram et à des services de recherche tiers pour trouver les fichiers médias. Seul le lien public de la publication est partagé — jamais d’information vous identifiant au-delà de la requête technique elle-même.',
             ]],
+            ['Formulaire de contact', [
+                'Si vous nous écrivez via le formulaire de contact, nous recevons le nom, l’adresse e-mail, le sujet et le message que vous saisissez. Nous les utilisons uniquement pour vous répondre, nous ne les publions ni ne les vendons, et nous ne les conservons que le temps nécessaire au traitement de votre demande.',
+            ]],
             ['Cookies', [
                 'Nous utilisons un petit nombre de cookies. Cookies essentiels : un cookie de session et un jeton de sécurité requis par notre framework, ainsi qu’un cookie « lang » qui mémorise la langue choisie (valable un an). Cookies de mesure : déposés par Google Analytics via Google Tag Manager pour compter les visites et comprendre l’utilisation du site. Cookies publicitaires : déposés par Google AdSense et ses partenaires pour afficher et mesurer les annonces.',
                 'Vous pouvez supprimer ou bloquer les cookies dans les réglages de votre navigateur. Bloquer les cookies essentiels peut perturber le fonctionnement du site.',

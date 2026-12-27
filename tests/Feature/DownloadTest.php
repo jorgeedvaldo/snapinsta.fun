@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Support\ToolPages;
 use Illuminate\Support\Facades\Http;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class DownloadTest extends TestCase
@@ -148,14 +149,58 @@ class DownloadTest extends TestCase
         $this->withCookie('lang', 'en')->get('/', ['CF-IPCountry' => 'JP'])->assertRedirect('/en');
     }
 
-    public function test_pages_include_tag_manager_and_adsense(): void
+    public function test_every_page_has_tag_manager_and_the_adsense_verification_tag(): void
     {
-        foreach (['/pt', '/en/instagram-video-downloader'] as $page) {
+        foreach (['/pt', '/en/instagram-video-downloader', '/en/guides/instagram-image-sizes'] as $page) {
             $this->get($page)->assertOk()
                 ->assertSee('googletagmanager.com/gtm.js?id=GTM-NB2JPBZ4', false)
-                ->assertSee('adsbygoogle.js?client=ca-pub-2118765549976668', false)
                 ->assertSee('<meta name="google-adsense-account" content="ca-pub-2118765549976668">', false);
         }
+    }
+
+    #[DataProvider('adPlacements')]
+    public function test_ads_load_only_on_editorial_pages(string $page, bool $hasAds): void
+    {
+        $script = 'adsbygoogle.js?client=ca-pub-2118765549976668';
+        $response = $this->get($page);
+
+        $hasAds ? $response->assertSee($script, false) : $response->assertDontSee($script, false);
+    }
+
+    /** @return array<string, array{string, bool}> */
+    public static function adPlacements(): array
+    {
+        return [
+            'guide' => ['/en/guides/instagram-image-sizes', true],
+            'story guide' => ['/en/instagram-story-downloader', true],
+            'home' => ['/en', false],
+            'download page' => ['/en/instagram-video-downloader', false],
+            'guide index' => ['/en/guides', false],
+            'legal page' => ['/en/privacy-policy', false],
+            'not found' => ['/en/missing', false],
+        ];
+    }
+
+    public function test_ads_can_be_enabled_on_download_pages(): void
+    {
+        config(['services.google.adsense_on_download_pages' => true]);
+
+        $this->get('/en')->assertSee('adsbygoogle.js', false);
+        $this->get('/en/privacy-policy')->assertDontSee('adsbygoogle.js', false);
+    }
+
+    public function test_story_page_is_a_guide_without_the_download_form(): void
+    {
+        foreach (config('pages.content_locales') as $locale) {
+            $this->get(ToolPages::url('story', $locale))->assertOk()->assertDontSee('id="form"', false)->assertDontSee('"WebApplication"', false);
+        }
+        $this->get(ToolPages::url('video', 'en'))->assertSee('id="form"', false);
+    }
+
+    public function test_not_found_page_is_translated_and_links_back_to_the_site(): void
+    {
+        $this->get('/pt/nao-existe')->assertNotFound()->assertSee('Página não encontrada')->assertSee(route('home', 'pt'), false);
+        $this->get('/xx/yy/zz')->assertNotFound()->assertSee('Page not found');
     }
 
     public function test_tracking_scripts_are_omitted_when_ids_are_empty(): void

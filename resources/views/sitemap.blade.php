@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @php
+    use App\Support\Guides;
     use App\Support\ToolPages;
     $locales = config('locales.supported');
     $cur = app()->getLocale();
@@ -26,6 +27,15 @@
       <li><a href="{{ ToolPages::url($tid, $cur) }}">{{ trans('pages.'.$tid.'.h1') }}</a></li>
     @endforeach
   </ul>
+
+  @if (Guides::available($cur))
+    <h2><a href="{{ Guides::indexUrl($cur) }}">{{ trans('guides.nav') }}</a></h2>
+    <ul>
+      @foreach (Guides::ids() as $gid)
+        <li><a href="{{ Guides::url($gid, $cur) }}">{{ trans("guides.items.$gid.h1") }}</a></li>
+      @endforeach
+    </ul>
+  @endif
 
   <h2>{{ trans('info.nav.about') }}</h2>
   <ul>

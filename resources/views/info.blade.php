@@ -5,6 +5,7 @@
     use Illuminate\Support\Carbon;
     $cur = app()->getLocale();
     $plainPage = true;
+    $languageUrl = fn (string $l): string => ToolPages::url($id, $l);
     $canonical = ToolPages::url($id, $cur);
 @endphp
 

@@ -301,9 +301,9 @@ return [
     ],
 
     'story' => [
-        'title' => 'Download Story Instagram – Cara Menyimpan Story dan Sorotan | SnapInsta.fun',
+        'title' => 'Cara Menyimpan Story dan Sorotan Instagram | SnapInsta.fun',
         'desc' => 'Panduan lengkap menyimpan Story dan Sorotan Instagram: apa yang bisa diunduh, cara mengarsipkan Story Anda sendiri, dan alternatif yang aman serta sah.',
-        'h1' => 'Pengunduh Story Instagram',
+        'h1' => 'Cara Menyimpan Story dan Sorotan Instagram',
         'sub' => 'Pelajari cara menyimpan Story dan Sorotan, dan apa yang saat ini didukung alat ini.',
         'intro' => [
             'Story hilang setelah 24 jam dan, tidak seperti postingan dan Reels, hanya bisa dilihat oleh pengguna yang sedang masuk. Karena itu, mengunduhnya memerlukan proses yang berbeda dari postingan biasa.',
@@ -357,9 +357,9 @@ return [
     ],
 
     'profile' => [
-        'title' => 'Download Profil Instagram – Cadangkan Postingan dengan Aman | SnapInsta.fun',
+        'title' => 'Cara Mencadangkan Profil Instagram | SnapInsta.fun',
         'desc' => 'Cara mencadangkan profil Instagram dengan aman: unduh postingan publik satu per satu dalam HD, ekspor akun Anda sendiri, dan hindari alat pencuri kata sandi.',
-        'h1' => 'Pengunduh Profil Instagram',
+        'h1' => 'Cara Mencadangkan Profil Instagram',
         'sub' => 'Simpan postingan dari profil publik satu per satu dalam kualitas tinggi — dan cadangkan akun Anda lewat jalur resmi.',
         'intro' => [
             'Untuk mencadangkan seluruh profil, atau menyimpan postingan terbaik dari sebuah akun, biasanya Anda perlu mengunduh beberapa postingan. Daripada mengambil risiko dengan aplikasi yang meminta kata sandi, kami menyarankan cara aman: unduh setiap postingan publik dari tautannya.',

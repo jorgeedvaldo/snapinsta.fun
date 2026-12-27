@@ -51,5 +51,7 @@
   "form_e_email": "Vui lòng nhập địa chỉ email hợp lệ để chúng tôi có thể phản hồi.",
   "form_e_topic": "Vui lòng chọn chủ đề.",
   "form_e_message": "Vui lòng viết tin nhắn ít nhất 10 ký tự (tối đa 5.000).",
-  "form_e_rate": "Bạn đã gửi nhiều tin nhắn trong thời gian ngắn. Vui lòng đợi vài phút rồi thử lại."
+  "form_e_rate": "Bạn đã gửi nhiều tin nhắn trong thời gian ngắn. Vui lòng đợi vài phút rồi thử lại.",
+  "nf_h": "Không tìm thấy trang",
+  "nf_text": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi. Các liên kết sau có thể hữu ích:"
 }

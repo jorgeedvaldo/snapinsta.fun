@@ -301,9 +301,9 @@ return [
     ],
 
     'story' => [
-        'title' => 'Pobierz Relacje z Instagrama – Jak Zapisać Relacje i Wyróżnione | SnapInsta.fun',
+        'title' => 'Jak zapisać relacje i wyróżnione relacje z Instagrama | SnapInsta.fun',
         'desc' => 'Kompletny poradnik zapisywania relacji i wyróżnionych relacji z Instagrama: co można pobrać, jak archiwizować własne relacje oraz bezpieczne i legalne alternatywy.',
-        'h1' => 'Pobieranie relacji z Instagrama',
+        'h1' => 'Jak zapisać relacje i wyróżnione relacje z Instagrama',
         'sub' => 'Dowiedz się, jak zachować relacje i wyróżnione relacje oraz co narzędzie obsługuje obecnie.',
         'intro' => [
             'Relacje znikają po 24 godzinach i — w przeciwieństwie do postów i rolek — są widoczne tylko dla zalogowanych użytkowników. Dlatego ich pobieranie wymaga innego procesu niż w przypadku zwykłych postów.',
@@ -357,9 +357,9 @@ return [
     ],
 
     'profile' => [
-        'title' => 'Pobierz Profil z Instagrama – Bezpieczna Kopia Postów | SnapInsta.fun',
+        'title' => 'Jak zrobić kopię zapasową profilu na Instagramie | SnapInsta.fun',
         'desc' => 'Jak bezpiecznie zrobić kopię profilu na Instagramie: pobieraj publiczne posty pojedynczo w HD, wyeksportuj własne konto i unikaj narzędzi kradnących hasła.',
-        'h1' => 'Pobieranie profili z Instagrama',
+        'h1' => 'Jak zrobić kopię zapasową profilu na Instagramie',
         'sub' => 'Zachowuj posty z publicznego profilu pojedynczo w wysokiej jakości — a kopię swojego konta rób oficjalną drogą.',
         'intro' => [
             'Aby zrobić kopię całego profilu lub zachować najlepsze posty z danego konta, zwykle trzeba pobrać kilka postów. Zamiast ryzykować z aplikacjami, które proszą o hasło, polecamy bezpieczny sposób: pobieranie każdego publicznego posta z jego linku.',

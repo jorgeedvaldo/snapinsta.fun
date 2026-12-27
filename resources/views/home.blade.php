@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @php
+    use App\Support\Guides;
     use App\Support\ToolPages;
     $locales = config('locales.supported');
     $cur = app()->getLocale();
@@ -24,20 +25,31 @@
 @endif
 @endpush
 
-@section('content')
-  <h2>{{ trans('pages.home_h') }}</h2>
-  <div class="list-group">
-    @foreach (ToolPages::ids() as $tid)
-      <a class="list-group-item" href="{{ ToolPages::url($tid, $cur) }}">
-        <h3 class="list-group-item-heading">{{ trans('pages.'.$tid.'.h1') }}</h3>
-        <p class="list-group-item-text">{{ trans('pages.'.$tid.'.sub') }}</p>
-      </a>
-    @endforeach
-  </div>
+@section('before_content')
+  @if (Guides::available($cur))
+    <section class="home-section">
+      <h2>{{ trans('guides.home_h') }}</h2>
+      <p class="section-lead">{{ trans('guides.home_text') }}</p>
+      @include('partials.guide-cards', ['guideIds' => array_slice(Guides::ids(), 0, 6), 'heading' => 'h3'])
+      <p><a class="btn btn-default" href="{{ Guides::indexUrl($cur) }}">{{ trans('guides.all') }}</a></p>
+    </section>
+  @endif
+  <section class="home-section">
+    <h2>{{ trans('pages.home_h') }}</h2>
+    <div class="cards">
+      @foreach (ToolPages::ids() as $tid)
+        <a class="card-link" href="{{ ToolPages::url($tid, $cur) }}">
+          <h3 class="card-title">{{ trans('pages.'.$tid.'.h1') }}</h3>
+          <p>{{ trans('pages.'.$tid.'.sub') }}</p>
+        </a>
+      @endforeach
+    </div>
+  </section>
+@endsection
 
+@section('content')
   @if ($isRich)
     @include('partials.page-content')
-    <p class="alert alert-info">{{ trans('pages.legal') }}</p>
   @else
     <h2>{{ __('how') }}</h2>
     <ol><li>{{ __('s1') }}</li><li>{{ __('s2') }}</li><li>{{ __('s3') }}</li></ol>

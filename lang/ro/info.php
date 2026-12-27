@@ -73,6 +73,9 @@ return [
                 'Ca orice site, serverele noastre primesc date tehnice cu fiecare cerere: adresa IP, tipul browserului, dispozitivul, limba, pagina de proveniență și ora cererii. Le folosim doar pentru a afișa paginile, a preveni abuzurile (de exemplu, limitarea numărului de cereri pe minut) și a remedia erori. Jurnalele serverului sunt păstrate o perioadă scurtă, apoi șterse.',
                 'Când lipești un link, acesta este trimis serverului nostru și, pentru găsirea fișierelor media, poate fi transmis către Instagram și către servicii de căutare ale unor terți. Se transmite doar linkul postării publice – niciodată informații care să te identifice dincolo de cererea tehnică în sine.',
             ]],
+            ['Formular de contact', [
+                'Dacă ne scrii prin formularul de contact, primim numele, adresa de e-mail, subiectul și mesajul pe care le introduci. Le folosim doar pentru a-ți răspunde, nu le publicăm și nu le vindem și le păstrăm doar atât cât este necesar pentru a-ți rezolva solicitarea.',
+            ]],
             ['Cookie-uri', [
                 'Folosim un număr mic de cookie-uri. Cookie-uri esențiale: un cookie de sesiune și un token de securitate necesare framework-ului nostru și un cookie „lang” care reține limba aleasă (valabil un an). Cookie-uri de măsurare: setate de Google Analytics prin Google Tag Manager pentru a număra vizitele și a înțelege cum este folosit site-ul. Cookie-uri de publicitate: setate de Google AdSense și partenerii săi pentru a afișa și măsura reclame.',
                 'Poți șterge sau bloca cookie-urile din setările browserului. Blocarea cookie-urilor esențiale poate afecta funcționarea site-ului.',

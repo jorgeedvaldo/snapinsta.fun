@@ -31,5 +31,9 @@
             ],
         ],
     ];
+    // Pages without the tool are guides, not web applications.
+    if ($plainPage ?? false) {
+        array_pop($schema['@graph']);
+    }
 @endphp
 <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>

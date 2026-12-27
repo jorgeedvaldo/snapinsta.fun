@@ -51,5 +51,7 @@
   "form_e_email": "Size yanıt verebilmemiz için lütfen geçerli bir e-posta adresi girin.",
   "form_e_topic": "Lütfen bir konu seçin.",
   "form_e_message": "Lütfen en az 10 karakterlik bir mesaj yazın (en fazla 5.000).",
-  "form_e_rate": "Kısa sürede birkaç mesaj gönderdiniz. Lütfen birkaç dakika bekleyip tekrar deneyin."
+  "form_e_rate": "Kısa sürede birkaç mesaj gönderdiniz. Lütfen birkaç dakika bekleyip tekrar deneyin.",
+  "nf_h": "Sayfa bulunamadı",
+  "nf_text": "Aradığınız sayfa mevcut değil veya taşınmış. Şu bağlantılar yardımcı olabilir:"
 }

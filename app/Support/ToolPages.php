@@ -26,6 +26,12 @@ class ToolPages
         return in_array($id, self::infoIds(), true);
     }
 
+    /** Some tool pages only explain how to do something and have no download box. */
+    public static function hasForm(string $id): bool
+    {
+        return ! in_array($id, config('pages.without_form'), true);
+    }
+
     /** Resolves a tool or info page id from its slug in the given locale. */
     public static function idForSlug(string $slug, string $locale): ?string
     {

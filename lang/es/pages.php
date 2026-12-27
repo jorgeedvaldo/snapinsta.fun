@@ -301,9 +301,9 @@ return [
     ],
 
     'story' => [
-        'title' => 'Descargar Historias de Instagram – Cómo Guardar Historias y Destacadas | SnapInsta.fun',
+        'title' => 'Cómo guardar historias y destacadas de Instagram | SnapInsta.fun',
         'desc' => 'Guía completa para guardar historias y destacadas de Instagram: qué se puede descargar, cómo archivar tus propias historias y alternativas seguras y legítimas.',
-        'h1' => 'Descargador de Historias de Instagram',
+        'h1' => 'Cómo guardar historias y destacadas de Instagram',
         'sub' => 'Aprende a conservar historias y destacadas, y qué admite hoy la herramienta.',
         'intro' => [
             'Las historias desaparecen a las 24 horas y, a diferencia de las publicaciones y los Reels, solo pueden verlas los usuarios con sesión iniciada. Por eso descargar historias requiere un proceso distinto al de las publicaciones normales.',
@@ -357,9 +357,9 @@ return [
     ],
 
     'profile' => [
-        'title' => 'Descargar Perfil de Instagram – Copia de Seguridad de Publicaciones | SnapInsta.fun',
+        'title' => 'Cómo hacer una copia de seguridad de un perfil de Instagram | SnapInsta.fun',
         'desc' => 'Cómo hacer una copia de seguridad de un perfil de Instagram con seguridad: descarga publicaciones públicas una a una en HD, exporta tu cuenta y evita herramientas que roban contraseñas.',
-        'h1' => 'Descargador de Perfiles de Instagram',
+        'h1' => 'Cómo hacer una copia de seguridad de un perfil de Instagram',
         'sub' => 'Conserva publicaciones de un perfil público, una a una, en alta calidad, y haz copia de tu cuenta por la vía oficial.',
         'intro' => [
             'Si quieres hacer una copia de seguridad de un perfil entero, o guardar las mejores publicaciones de una cuenta, normalmente tendrás que descargar varias publicaciones. En lugar de arriesgarte con apps que piden tu contraseña, te recomendamos un camino seguro: descargar cada publicación pública por su enlace.',

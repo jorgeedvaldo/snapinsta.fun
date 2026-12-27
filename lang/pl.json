@@ -51,5 +51,7 @@
   "form_e_email": "Podaj prawidłowy adres e-mail, abyśmy mogli odpowiedzieć.",
   "form_e_topic": "Wybierz temat.",
   "form_e_message": "Napisz wiadomość o długości co najmniej 10 znaków (maksymalnie 5000).",
-  "form_e_rate": "Wysłano kilka wiadomości w krótkim czasie. Odczekaj kilka minut i spróbuj ponownie."
+  "form_e_rate": "Wysłano kilka wiadomości w krótkim czasie. Odczekaj kilka minut i spróbuj ponownie.",
+  "nf_h": "Nie znaleziono strony",
+  "nf_text": "Strona, której szukasz, nie istnieje lub została przeniesiona. Te linki mogą pomóc:"
 }

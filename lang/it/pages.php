@@ -301,9 +301,9 @@ return [
     ],
 
     'story' => [
-        'title' => 'Scaricare Storie Instagram – Come Salvare Storie e In evidenza | SnapInsta.fun',
+        'title' => 'Come salvare storie e contenuti in evidenza di Instagram | SnapInsta.fun',
         'desc' => 'Guida completa per salvare storie e contenuti «In evidenza» di Instagram: cosa si può scaricare, come archiviare le tue storie e alternative sicure e legittime.',
-        'h1' => 'Downloader di storie Instagram',
+        'h1' => 'Come salvare storie e contenuti in evidenza di Instagram',
         'sub' => 'Scopri come conservare storie e «In evidenza» e cosa supporta oggi lo strumento.',
         'intro' => [
             'Le storie scompaiono dopo 24 ore e, a differenza di post e Reels, sono visibili solo agli utenti collegati. Per questo scaricarle richiede un processo diverso rispetto ai post normali.',
@@ -357,9 +357,9 @@ return [
     ],
 
     'profile' => [
-        'title' => 'Scaricare un Profilo Instagram – Backup dei Post in Sicurezza | SnapInsta.fun',
+        'title' => 'Come fare il backup di un profilo Instagram | SnapInsta.fun',
         'desc' => 'Come fare il backup di un profilo Instagram in sicurezza: scarica i post pubblici uno alla volta in HD, esporta il tuo account ed evita gli strumenti che rubano le password.',
-        'h1' => 'Downloader di profili Instagram',
+        'h1' => 'Come fare il backup di un profilo Instagram',
         'sub' => 'Conserva i post di un profilo pubblico uno alla volta in alta qualità — e fai il backup del tuo account per la via ufficiale.',
         'intro' => [
             'Per fare il backup di un intero profilo, o tenere i post migliori di un account, di solito bisogna scaricare diversi post. Invece di rischiare con app che chiedono la password, consigliamo un metodo sicuro: scaricare ogni post pubblico dal suo link.',

@@ -40,6 +40,9 @@ return [
     'google' => [
         'tag_manager_id' => env('GOOGLE_TAG_MANAGER_ID', 'GTM-NB2JPBZ4'),
         'adsense_client' => env('GOOGLE_ADSENSE_CLIENT', 'ca-pub-2118765549976668'),
+        // Ads load only on editorial pages. Google's publisher policies restrict pages that help download
+        // streaming video when the content provider prohibits it, so download pages stay ad-free by default.
+        'adsense_on_download_pages' => (bool) env('ADSENSE_ON_DOWNLOAD_PAGES', false),
     ],
 
 ];
