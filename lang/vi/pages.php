@@ -301,9 +301,9 @@ return [
     ],
 
     'story' => [
-        'title' => 'Tải Tin (Story) Instagram – Cách Lưu Tin và Tin Nổi Bật | SnapInsta.fun',
+        'title' => 'Cách lưu Tin và Tin nổi bật trên Instagram | SnapInsta.fun',
         'desc' => 'Hướng dẫn đầy đủ để lưu Tin và Tin nổi bật trên Instagram: nội dung nào có thể tải, cách lưu trữ Tin của bạn và các phương án an toàn, hợp pháp.',
-        'h1' => 'Tải Tin Instagram',
+        'h1' => 'Cách lưu Tin và Tin nổi bật trên Instagram',
         'sub' => 'Tìm hiểu cách lưu giữ Tin và Tin nổi bật, cùng những gì công cụ hiện hỗ trợ.',
         'intro' => [
             'Tin biến mất sau 24 giờ và, không giống bài viết hay Reels, chỉ hiển thị với người dùng đã đăng nhập. Vì vậy, việc tải Tin cần một quy trình khác với bài viết thông thường.',
@@ -357,9 +357,9 @@ return [
     ],
 
     'profile' => [
-        'title' => 'Tải Trang Cá Nhân Instagram – Sao Lưu Bài Viết An Toàn | SnapInsta.fun',
+        'title' => 'Cách sao lưu trang cá nhân Instagram | SnapInsta.fun',
         'desc' => 'Cách sao lưu trang cá nhân Instagram an toàn: tải từng bài viết công khai ở chất lượng HD, xuất dữ liệu tài khoản của bạn và tránh công cụ đánh cắp mật khẩu.',
-        'h1' => 'Tải trang cá nhân Instagram',
+        'h1' => 'Cách sao lưu trang cá nhân Instagram',
         'sub' => 'Lưu từng bài viết của trang cá nhân công khai ở chất lượng cao — và sao lưu tài khoản của bạn theo cách chính thức.',
         'intro' => [
             'Để sao lưu toàn bộ trang cá nhân hoặc giữ những bài viết hay nhất của một tài khoản, thường bạn cần tải nhiều bài viết. Thay vì mạo hiểm với ứng dụng đòi mật khẩu, chúng tôi khuyên dùng cách an toàn: tải từng bài viết công khai từ liên kết của nó.',

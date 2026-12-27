@@ -301,9 +301,9 @@ return [
     ],
 
     'story' => [
-        'title' => 'Instagram Story Downloader – How to Save Instagram Stories and Highlights | SnapInsta.fun',
+        'title' => 'How to Save Instagram Stories and Highlights | SnapInsta.fun',
         'desc' => 'A complete guide to saving Instagram Stories and Highlights: what can be downloaded, how to archive your own Stories and safe, legitimate alternatives.',
-        'h1' => 'Instagram Story Downloader',
+        'h1' => 'How to Save Instagram Stories and Highlights',
         'sub' => 'Learn how to keep Stories and Highlights, and what the tool supports today.',
         'intro' => [
             'Stories disappear after 24 hours and, unlike posts and Reels, can only be viewed by logged-in users. That is why downloading Stories requires a different process from ordinary posts.',
@@ -357,9 +357,9 @@ return [
     ],
 
     'profile' => [
-        'title' => 'Instagram Profile Downloader – Back Up Profile Posts Safely | SnapInsta.fun',
+        'title' => 'How to Back Up an Instagram Profile | SnapInsta.fun',
         'desc' => 'How to back up an Instagram profile safely: download public posts one by one in HD, export your own account and avoid tools that steal passwords.',
-        'h1' => 'Instagram Profile Downloader',
+        'h1' => 'How to Back Up an Instagram Profile',
         'sub' => 'Keep posts from a public profile, one by one, in high quality — and back up your own account the official way.',
         'intro' => [
             'If you want to back up a whole profile, or keep the best posts of an account, you usually need to download several posts. Instead of risking apps that ask for your password, we recommend a safe flow: download each public post by its link.',

@@ -73,6 +73,9 @@ return [
                 'Like every website, our servers receive technical data with each request: IP address, browser type, device, language, referring page and the time of the request. We use it only to deliver the pages, prevent abuse (for example, limiting the number of requests per minute) and fix errors. Server logs are kept for a short period and then deleted.',
                 'When you paste a link, it is sent to our server and, to find the media files, may be forwarded to Instagram and to third-party lookup services. Only the public post link is shared — never any information that identifies you beyond the technical request itself.',
             ]],
+            ['Contact form', [
+                'If you write to us through the contact form, we receive the name, email address, subject and message you enter. We use them only to reply to you, we do not publish or sell them, and we keep them only as long as needed to deal with your request.',
+            ]],
             ['Cookies', [
                 'We use a small number of cookies. Essential cookies: a session cookie and a security token required by our framework, and a “lang” cookie that remembers the language you chose (valid for one year). Measurement cookies: set by Google Analytics through Google Tag Manager to count visits and understand how the site is used. Advertising cookies: set by Google AdSense and its partners to show and measure ads.',
                 'You can delete or block cookies in your browser settings. Blocking essential cookies may affect how the site works.',

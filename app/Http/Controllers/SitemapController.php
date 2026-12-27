@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Guides;
 use App\Support\ToolPages;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Response;
@@ -45,6 +46,21 @@ class SitemapController extends Controller
             }
         }
 
+        if (Guides::available($locale)) {
+            $urls[] = [
+                'loc' => Guides::indexUrl($locale),
+                'lastmod' => $lastmod,
+                'alternates' => $this->alternates(Guides::locales(), Guides::indexUrl(...), Guides::indexUrl('en')),
+            ];
+            foreach (Guides::ids() as $id) {
+                $urls[] = [
+                    'loc' => Guides::url($id, $locale),
+                    'lastmod' => $lastmod,
+                    'alternates' => $this->alternates(Guides::locales(), fn (string $l): string => Guides::url($id, $l), Guides::url($id, 'en')),
+                ];
+            }
+        }
+
         return $this->xml(view('sitemaps.urlset', ['urls' => $urls]));
     }
 
@@ -80,7 +96,7 @@ class SitemapController extends Controller
     private function lastModified(string $locale): string
     {
         $files = array_merge(
-            [lang_path("$locale.json"), lang_path("$locale/pages.php"), lang_path('en/pages.php'), lang_path("$locale/info.php"), config_path('pages.php')],
+            [lang_path("$locale.json"), lang_path("$locale/pages.php"), lang_path('en/pages.php'), lang_path("$locale/info.php"), lang_path("$locale/guides.php"), config_path('pages.php')],
             glob(resource_path('views/*.blade.php')) ?: [],
             glob(resource_path('views/layouts/*.blade.php')) ?: [],
         );

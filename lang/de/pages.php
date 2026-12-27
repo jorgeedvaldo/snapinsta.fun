@@ -301,9 +301,9 @@ return [
     ],
 
     'story' => [
-        'title' => 'Instagram Storys herunterladen – So speichern Sie Storys und Highlights | SnapInsta.fun',
+        'title' => 'Instagram Storys und Highlights speichern: So geht’s | SnapInsta.fun',
         'desc' => 'Vollständige Anleitung zum Speichern von Instagram-Storys und Highlights: was heruntergeladen werden kann, wie Sie Ihre eigenen Storys archivieren und sichere, legitime Alternativen.',
-        'h1' => 'Instagram Story Downloader',
+        'h1' => 'Instagram Storys und Highlights speichern: So geht’s',
         'sub' => 'Erfahren Sie, wie Sie Storys und Highlights aufbewahren und was das Tool derzeit unterstützt.',
         'intro' => [
             'Storys verschwinden nach 24 Stunden und sind – anders als Beiträge und Reels – nur für angemeldete Nutzer sichtbar. Deshalb erfordert ihr Download einen anderen Ablauf als bei normalen Beiträgen.',
@@ -357,9 +357,9 @@ return [
     ],
 
     'profile' => [
-        'title' => 'Instagram Profil herunterladen – Beiträge sicher sichern | SnapInsta.fun',
+        'title' => 'Instagram Profil sichern: So geht’s | SnapInsta.fun',
         'desc' => 'So sichern Sie ein Instagram-Profil sicher: öffentliche Beiträge einzeln in HD herunterladen, Ihr eigenes Konto exportieren und Tools meiden, die Passwörter stehlen.',
-        'h1' => 'Instagram Profil Downloader',
+        'h1' => 'Instagram Profil sichern: So geht’s',
         'sub' => 'Bewahren Sie Beiträge eines öffentlichen Profils einzeln in hoher Qualität auf – und sichern Sie Ihr Konto auf offiziellem Weg.',
         'intro' => [
             'Wer ein ganzes Profil sichern oder die besten Beiträge eines Kontos behalten möchte, muss in der Regel mehrere Beiträge herunterladen. Statt Apps zu riskieren, die nach Ihrem Passwort fragen, empfehlen wir einen sicheren Weg: jeden öffentlichen Beitrag über seinen Link herunterladen.',

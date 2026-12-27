@@ -51,5 +51,7 @@
   "form_e_email": "Masukkan alamat email yang valid agar kami dapat membalas.",
   "form_e_topic": "Pilih subjek.",
   "form_e_message": "Tulis pesan minimal 10 karakter (maksimal 5.000).",
-  "form_e_rate": "Anda telah mengirim beberapa pesan dalam waktu singkat. Tunggu beberapa menit lalu coba lagi."
+  "form_e_rate": "Anda telah mengirim beberapa pesan dalam waktu singkat. Tunggu beberapa menit lalu coba lagi.",
+  "nf_h": "Halaman tidak ditemukan",
+  "nf_text": "Halaman yang Anda cari tidak ada atau telah dipindahkan. Tautan berikut mungkin membantu:"
 }

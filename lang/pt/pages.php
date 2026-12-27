@@ -301,9 +301,9 @@ return [
     ],
 
     'story' => [
-        'title' => 'Baixar Stories do Instagram – Como Salvar Stories e Destaques | SnapInsta.fun',
+        'title' => 'Como salvar Stories e Destaques do Instagram | SnapInsta.fun',
         'desc' => 'Guia completo para salvar Stories e Destaques do Instagram: o que dá para baixar, como arquivar seus próprios Stories e alternativas seguras e legítimas.',
-        'h1' => 'Baixador de Stories do Instagram',
+        'h1' => 'Como salvar Stories e Destaques do Instagram',
         'sub' => 'Saiba como guardar Stories e Destaques, e o que a ferramenta suporta hoje.',
         'intro' => [
             'Os Stories desaparecem em 24 horas e, ao contrário de posts e Reels, só podem ser vistos por usuários conectados. Por isso, baixar Stories exige um processo diferente do usado para posts comuns.',
@@ -357,9 +357,9 @@ return [
     ],
 
     'profile' => [
-        'title' => 'Baixar Perfil do Instagram – Backup Seguro de Posts | SnapInsta.fun',
+        'title' => 'Como fazer backup de um perfil do Instagram | SnapInsta.fun',
         'desc' => 'Como fazer backup de um perfil do Instagram com segurança: baixe posts públicos um a um em HD, exporte sua própria conta e evite ferramentas que roubam senhas.',
-        'h1' => 'Baixador de Perfis do Instagram',
+        'h1' => 'Como fazer backup de um perfil do Instagram',
         'sub' => 'Guarde posts de um perfil público, um a um, em alta qualidade — e faça backup da sua conta pelo caminho oficial.',
         'intro' => [
             'Quem quer fazer backup de um perfil inteiro, ou guardar os melhores posts de uma conta, normalmente precisa baixar vários posts. Em vez de arriscar com apps que pedem sua senha, recomendamos um caminho seguro: baixar cada post público pelo seu link.',

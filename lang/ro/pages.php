@@ -301,9 +301,9 @@ return [
     ],
 
     'story' => [
-        'title' => 'Descarcă story Instagram – cum salvezi story-uri și highlights | SnapInsta.fun',
+        'title' => 'Cum salvezi story-uri și highlights de pe Instagram | SnapInsta.fun',
         'desc' => 'Ghid complet pentru salvarea story-urilor și highlights de pe Instagram: ce se poate descărca, cum îți arhivezi story-urile și alternative sigure și legale.',
-        'h1' => 'Descărcare story Instagram',
+        'h1' => 'Cum salvezi story-uri și highlights de pe Instagram',
         'sub' => 'Află cum îți păstrezi story-urile și highlights și ce acceptă instrumentul în prezent.',
         'intro' => [
             'Story-urile dispar după 24 de ore și, spre deosebire de postări și reels, pot fi văzute doar de utilizatorii autentificați. De aceea, descărcarea lor necesită o abordare diferită față de postările obișnuite.',
@@ -357,9 +357,9 @@ return [
     ],
 
     'profile' => [
-        'title' => 'Descarcă profil Instagram – backup sigur al postărilor | SnapInsta.fun',
+        'title' => 'Cum faci backup unui profil Instagram | SnapInsta.fun',
         'desc' => 'Cum faci în siguranță backup unui profil de Instagram: descarcă postările publice una câte una în HD, exportă-ți propriul cont și evită instrumentele care fură parole.',
-        'h1' => 'Descărcare profil Instagram',
+        'h1' => 'Cum faci backup unui profil Instagram',
         'sub' => 'Păstrează postările unui profil public una câte una la calitate mare – și fă backup contului tău pe calea oficială.',
         'intro' => [
             'Pentru a face backup unui profil întreg sau pentru a păstra cele mai bune postări ale unui cont, de obicei trebuie să descarci mai multe postări. În loc să riști cu aplicații care îți cer parola, îți recomandăm o metodă sigură: descarcă fiecare postare publică din linkul ei.',

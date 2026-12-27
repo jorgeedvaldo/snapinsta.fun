@@ -51,5 +51,7 @@
   "form_e_email": "Inserisci un indirizzo email valido per permetterci di risponderti.",
   "form_e_topic": "Scegli un oggetto.",
   "form_e_message": "Scrivi un messaggio di almeno 10 caratteri (massimo 5000).",
-  "form_e_rate": "Hai inviato diversi messaggi in poco tempo. Attendi qualche minuto e riprova."
+  "form_e_rate": "Hai inviato diversi messaggi in poco tempo. Attendi qualche minuto e riprova.",
+  "nf_h": "Pagina non trovata",
+  "nf_text": "La pagina che cerchi non esiste o è stata spostata. Questi link possono aiutarti:"
 }

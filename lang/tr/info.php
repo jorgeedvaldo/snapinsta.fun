@@ -73,6 +73,9 @@ return [
                 'Her web sitesi gibi sunucularımız da her istekte teknik veriler alır: IP adresi, tarayıcı türü, cihaz, dil, yönlendiren sayfa ve isteğin zamanı. Bunları yalnızca sayfaları sunmak, kötüye kullanımı önlemek (örneğin dakika başına istek sayısını sınırlamak) ve hataları düzeltmek için kullanırız. Sunucu kayıtları kısa bir süre saklanır ve ardından silinir.',
                 'Bir bağlantı yapıştırdığınızda, bağlantı sunucumuza gönderilir ve medya dosyalarını bulmak için Instagram’a ve üçüncü taraf arama hizmetlerine iletilebilir. Yalnızca gönderinin herkese açık bağlantısı paylaşılır — teknik isteğin kendisi dışında sizi tanımlayan hiçbir bilgi paylaşılmaz.',
             ]],
+            ['İletişim formu', [
+                'Bize iletişim formu üzerinden yazarsanız girdiğiniz adı, e-posta adresini, konuyu ve mesajı alırız. Bu bilgileri yalnızca size yanıt vermek için kullanır, yayımlamaz veya satmaz ve yalnızca talebinizi ele almak için gereken süre boyunca saklarız.',
+            ]],
             ['Çerezler', [
                 'Az sayıda çerez kullanırız. Zorunlu çerezler: çatımızın gerektirdiği bir oturum çerezi ve güvenlik belirteci ile seçtiğiniz dili hatırlayan “lang” çerezi (bir yıl geçerli). Ölçüm çerezleri: ziyaretleri saymak ve sitenin nasıl kullanıldığını anlamak için Google Tag Manager aracılığıyla Google Analytics tarafından yerleştirilir. Reklam çerezleri: reklamları göstermek ve ölçmek için Google AdSense ve ortakları tarafından yerleştirilir.',
                 'Çerezleri tarayıcı ayarlarınızdan silebilir veya engelleyebilirsiniz. Zorunlu çerezleri engellemek sitenin çalışmasını etkileyebilir.',

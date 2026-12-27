@@ -73,6 +73,9 @@ return [
                 'Jako každý web přijímají naše servery s každým požadavkem technické údaje: IP adresu, typ prohlížeče, zařízení, jazyk, odkazující stránku a čas požadavku. Používáme je pouze k zobrazení stránek, prevenci zneužití (například omezení počtu požadavků za minutu) a opravě chyb. Serverové logy uchováváme krátkou dobu a poté je mažeme.',
                 'Když vložíte odkaz, odešle se na náš server a za účelem nalezení mediálních souborů může být předán Instagramu a vyhledávacím službám třetích stran. Sdílí se pouze odkaz na veřejný příspěvek – nikdy žádné informace, které by vás identifikovaly nad rámec samotného technického požadavku.',
             ]],
+            ['Kontaktní formulář', [
+                'Pokud nám napíšete přes kontaktní formulář, obdržíme jméno, e-mailovou adresu, předmět a zprávu, které zadáte. Používáme je pouze k tomu, abychom vám odpověděli, nezveřejňujeme je ani neprodáváme a uchováváme je jen po dobu nutnou k vyřízení vašeho požadavku.',
+            ]],
             ['Cookies', [
                 'Používáme malý počet cookies. Nezbytné cookies: relační cookie a bezpečnostní token vyžadované naším frameworkem a cookie „lang“, která si pamatuje zvolený jazyk (platná jeden rok). Analytické cookies: nastavuje je Google Analytics prostřednictvím Google Tag Manageru, aby počítal návštěvy a pomohl pochopit, jak se web používá. Reklamní cookies: nastavuje je Google AdSense a jeho partneři k zobrazování a měření reklam.',
                 'Cookies můžete smazat nebo zablokovat v nastavení prohlížeče. Zablokování nezbytných cookies může ovlivnit fungování webu.',

@@ -301,9 +301,9 @@ return [
     ],
 
     'story' => [
-        'title' => 'Stáhnout příběhy z Instagramu – jak uložit příběhy a zvýraznění | SnapInsta.fun',
+        'title' => 'Jak uložit příběhy a zvýrazněné příběhy z Instagramu | SnapInsta.fun',
         'desc' => 'Kompletní průvodce ukládáním příběhů a zvýraznění z Instagramu: co lze stáhnout, jak archivovat vlastní příběhy a bezpečné, legální alternativy.',
-        'h1' => 'Stahovač příběhů z Instagramu',
+        'h1' => 'Jak uložit příběhy a zvýrazněné příběhy z Instagramu',
         'sub' => 'Zjistěte, jak si uchovat příběhy a zvýraznění a co nástroj aktuálně podporuje.',
         'intro' => [
             'Příběhy po 24 hodinách mizí a na rozdíl od příspěvků a reels je vidí pouze přihlášení uživatelé. Jejich stažení proto vyžaduje jiný přístup než u běžných příspěvků.',
@@ -357,9 +357,9 @@ return [
     ],
 
     'profile' => [
-        'title' => 'Stáhnout profil z Instagramu – bezpečná záloha příspěvků | SnapInsta.fun',
+        'title' => 'Jak zálohovat profil na Instagramu | SnapInsta.fun',
         'desc' => 'Jak bezpečně zálohovat profil na Instagramu: stahujte veřejné příspěvky jeden po druhém v HD, exportujte vlastní účet a vyhněte se nástrojům, které kradou hesla.',
-        'h1' => 'Stahovač profilů z Instagramu',
+        'h1' => 'Jak zálohovat profil na Instagramu',
         'sub' => 'Uložte si příspěvky veřejného profilu jeden po druhém ve vysoké kvalitě – a zálohujte svůj účet oficiální cestou.',
         'intro' => [
             'Chcete-li zálohovat celý profil nebo si ponechat nejlepší příspěvky nějakého účtu, obvykle musíte stáhnout více příspěvků. Místo riskování s aplikacemi, které chtějí vaše heslo, doporučujeme bezpečný postup: stáhněte každý veřejný příspěvek pomocí jeho odkazu.',

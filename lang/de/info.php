@@ -73,6 +73,9 @@ return [
                 'Wie jede Website erhalten unsere Server bei jeder Anfrage technische Daten: IP-Adresse, Browsertyp, Gerät, Sprache, verweisende Seite und Zeitpunkt der Anfrage. Wir nutzen sie nur, um die Seiten auszuliefern, Missbrauch zu verhindern (zum Beispiel durch eine Begrenzung der Anfragen pro Minute) und Fehler zu beheben. Server-Logs werden kurze Zeit aufbewahrt und dann gelöscht.',
                 'Wenn Sie einen Link einfügen, wird er an unseren Server gesendet und kann zur Suche der Mediendateien an Instagram und an Suchdienste von Drittanbietern weitergeleitet werden. Geteilt wird nur der öffentliche Beitragslink – niemals Informationen, die Sie über die technische Anfrage hinaus identifizieren.',
             ]],
+            ['Kontaktformular', [
+                'Wenn Sie uns über das Kontaktformular schreiben, erhalten wir den Namen, die E-Mail-Adresse, den Betreff und die Nachricht, die Sie eingeben. Wir verwenden diese Daten nur, um Ihnen zu antworten, veröffentlichen oder verkaufen sie nicht und bewahren sie nur so lange auf, wie es für Ihre Anfrage nötig ist.',
+            ]],
             ['Cookies', [
                 'Wir verwenden nur wenige Cookies. Notwendige Cookies: ein Sitzungscookie und ein Sicherheitstoken, die unser Framework benötigt, sowie ein „lang“-Cookie, das die gewählte Sprache speichert (ein Jahr gültig). Statistik-Cookies: von Google Analytics über den Google Tag Manager gesetzt, um Besuche zu zählen und die Nutzung der Website zu verstehen. Werbe-Cookies: von Google AdSense und seinen Partnern gesetzt, um Anzeigen auszuliefern und zu messen.',
                 'Sie können Cookies in den Browsereinstellungen löschen oder blockieren. Das Blockieren notwendiger Cookies kann die Funktion der Website beeinträchtigen.',

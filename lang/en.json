@@ -51,5 +51,7 @@
   "form_e_email": "Please enter a valid email address so we can reply.",
   "form_e_topic": "Please choose a subject.",
   "form_e_message": "Please write a message of at least 10 characters (up to 5,000).",
-  "form_e_rate": "You have sent several messages in a short time. Please wait a few minutes and try again."
+  "form_e_rate": "You have sent several messages in a short time. Please wait a few minutes and try again.",
+  "nf_h": "Page not found",
+  "nf_text": "The page you are looking for does not exist or has moved. These links may help:"
 }

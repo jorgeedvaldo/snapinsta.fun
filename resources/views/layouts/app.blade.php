@@ -1,4 +1,5 @@
 @php
+    use App\Support\Guides;
     use App\Support\ToolPages;
     use Illuminate\Support\Carbon;
 
@@ -8,6 +9,10 @@
     $tools = trans('pages.nav');
     $isPlain = $plainPage ?? false;
     $showMeta = ! $isPlain && ToolPages::hasContent($cur);
+    $hasGuides = Guides::available($cur);
+    // Ads belong on editorial pages: never on 404, legal or navigation pages, and on download pages only if enabled.
+    $showAds = $isPlain ? ($adsPage ?? false) : config('services.google.adsense_on_download_pages');
+    $languageUrl ??= fn (string $l): string => isset($activeTool) ? ToolPages::url($activeTool, $l) : route('home', $l);
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $htmlLang }}" dir="{{ $dir }}">
@@ -25,7 +30,7 @@
 <meta name="theme-color" content="#d6249f">
 @stack('head')
 <link rel="stylesheet" href="{{ asset('assets/bootstrap-3.4.1.min.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/style.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/style.css') }}?v={{ filemtime(public_path('assets/style.css')) }}">
 @if ($gtmId = config('services.google.tag_manager_id'))
 <script async src="https://www.googletagmanager.com/gtm.js?id={{ $gtmId }}"></script>
 <script>
@@ -37,77 +42,106 @@
 @endif
 @if ($adsenseClient = config('services.google.adsense_client'))
 <meta name="google-adsense-account" content="{{ $adsenseClient }}">
+@if ($showAds)
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ $adsenseClient }}" crossorigin="anonymous"></script>
+@endif
 @endif
 </head>
 <body>
 @if ($gtmId)
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtmId }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 @endif
-<div class="site container">
-  <header class="site-header">
-    <p class="site-title"><a href="{{ route('home', $cur) }}" rel="home">SnapInsta.fun</a></p>
-    <p class="site-description">{{ trans('pages.tools_h') }} — {{ $tools['video'] }}, {{ $tools['photo'] }}, {{ $tools['reels'] }}</p>
-    <nav class="main-navigation" aria-label="{{ trans('pages.tools_h') }}">
-      <ul class="nav nav-pills">
-        <li @class(['active' => ! isset($activeTool) && request()->routeIs('home')])><a href="{{ route('home', $cur) }}">{{ trans('pages.home') }}</a></li>
+<header class="site-header">
+  <div class="container site-bar">
+    <a class="site-title" href="{{ route('home', $cur) }}" rel="home"><img src="{{ asset('favicon.svg') }}" alt="" width="32" height="32">SnapInsta.fun</a>
+    <nav class="main-navigation" aria-label="{{ __('w_pages') }}">
+      <ul>
         @foreach (ToolPages::ids() as $tid)
           <li @class(['active' => ($activeTool ?? null) === $tid])><a href="{{ ToolPages::url($tid, $cur) }}">{{ $tools[$tid] }}</a></li>
         @endforeach
+        @if ($hasGuides)
+          <li @class(['active' => $inGuides ?? false])><a href="{{ Guides::indexUrl($cur) }}">{{ trans('guides.nav') }}</a></li>
+        @endif
+        <li><a href="{{ ToolPages::url('about', $cur) }}">{{ trans('info.nav.about') }}</a></li>
       </ul>
     </nav>
-  </header>
+    <div class="site-language">
+      <label class="sr-only" for="lang">{{ __('w_lang') }}</label>
+      <select id="lang" class="form-control input-sm" onchange="location.href=this.value">
+        @foreach ($locales as $slug => [$name])
+          <option value="{{ $languageUrl($slug) }}" @selected($slug === $cur)>{{ $name }}</option>
+        @endforeach
+      </select>
+    </div>
+  </div>
+</header>
 
-  <div class="row site-content">
+@unless ($isPlain)
+<section class="hero">
+  <div class="container">
+    <h1>@yield('h1')</h1>
+    <p class="hero-lead">@yield('sub')</p>
+    <form id="form" class="downloader-form" data-extract="{{ route('extract') }}" data-dl="{{ route('dl') }}" data-lang="{{ $cur }}"
+          data-video="{{ __('dl_video') }}" data-photo="{{ __('dl_photo') }}"
+          data-searching="{{ __('searching') }}" data-clip="{{ __('clip_err') }}">
+      <input id="url" class="form-control input-lg" type="url" required dir="ltr" placeholder="{{ __('ph') }}" autocomplete="off" aria-label="{{ __('ph') }}">
+      <button type="button" id="paste" class="btn btn-default btn-lg">{{ __('paste') }}</button>
+      <button type="submit" id="go" class="btn btn-primary btn-lg">{{ __('btn') }}</button>
+    </form>
+    <p id="msg" role="alert"></p>
+    <div id="result" class="row"></div>
+    <p class="hero-legal">{{ trans('pages.legal') }}</p>
+  </div>
+</section>
+@endunless
+
+<div class="container site-content">
+  @hasSection('breadcrumb')
+    <ol class="breadcrumb">
+      <li><a href="{{ route('home', $cur) }}">{{ trans('pages.home') }}</a></li>
+      @isset($crumbParent)
+        <li><a href="{{ $crumbParent[1] }}">{{ $crumbParent[0] }}</a></li>
+      @endisset
+      <li class="active">@yield('breadcrumb')</li>
+    </ol>
+  @endif
+
+  @yield('before_content')
+
+  <div class="row">
     <main class="col-md-8 content-area" id="main">
-      @hasSection('breadcrumb')
-        <ol class="breadcrumb">
-          <li><a href="{{ route('home', $cur) }}">{{ trans('pages.home') }}</a></li>
-          <li class="active">@yield('breadcrumb')</li>
-        </ol>
-      @endif
-
-      <article class="post">
-        <header class="entry-header">
-          <h1 class="entry-title">@yield('h1')</h1>
-          @if ($showMeta)
-            <p class="entry-meta">{{ __('byline') }} · {{ __('updated', ['date' => Carbon::parse(config('pages.content_updated'))->locale($cur)->isoFormat('LL')]) }}</p>
-          @elseif ($isPlain && trim($__env->yieldContent('sub')) !== '')
-            <p class="entry-meta">@yield('sub')</p>
-          @endif
-        </header>
-
-        @unless ($isPlain)
-          <div class="well downloader">
-            <p class="downloader-lead">@yield('sub')</p>
-            <form id="form" data-extract="{{ route('extract') }}" data-dl="{{ route('dl') }}" data-lang="{{ $cur }}"
-                  data-video="{{ __('dl_video') }}" data-photo="{{ __('dl_photo') }}"
-                  data-searching="{{ __('searching') }}" data-clip="{{ __('clip_err') }}">
-              <div class="downloader-form">
-                <input id="url" class="form-control input-lg" type="url" required dir="ltr" placeholder="{{ __('ph') }}" autocomplete="off" aria-label="{{ __('ph') }}">
-                <button type="button" id="paste" class="btn btn-default btn-lg">{{ __('paste') }}</button>
-                <button type="submit" id="go" class="btn btn-primary btn-lg">{{ __('btn') }}</button>
-              </div>
-            </form>
-            <p id="msg" class="help-block" role="alert"></p>
-            <div id="result" class="row"></div>
-          </div>
-        @endunless
-
+      <article>
+        @if ($isPlain)
+          <header class="entry-header">
+            <h1 class="entry-title">@yield('h1')</h1>
+            @if (trim($__env->yieldContent('sub')) !== '')
+              <p class="entry-meta">@yield('sub')</p>
+            @endif
+          </header>
+        @endif
         <div class="entry-content">
           @yield('content')
         </div>
+        @if ($showMeta)
+          <p class="entry-meta">{{ __('byline') }} · {{ __('updated', ['date' => Carbon::parse(config('pages.content_updated'))->locale($cur)->isoFormat('LL')]) }}</p>
+        @endif
       </article>
     </main>
 
-    <aside class="col-md-4 widget-area" aria-label="Sidebar">
-      <section class="widget">
-        <h2 class="widget-title">{{ __('w_about') }}</h2>
-        <p>{{ __('w_about_text') }}</p>
-      </section>
+    <aside class="col-md-4 widget-area" aria-label="{{ trans('pages.related_h') }}">
+      @if ($hasGuides)
+        <section class="widget">
+          <h2 class="widget-title">{{ trans('guides.nav') }}</h2>
+          <ul>
+            @foreach (Guides::ids() as $gid)
+              <li><a href="{{ Guides::url($gid, $cur) }}">{{ trans("guides.items.$gid.h1") }}</a></li>
+            @endforeach
+          </ul>
+        </section>
+      @endif
 
       <section class="widget">
-        <h2 class="widget-title">{{ trans('pages.tools_h') }}</h2>
+        <h2 class="widget-title">{{ trans('pages.related_h') }}</h2>
         <ul>
           @foreach (ToolPages::ids() as $tid)
             <li><a href="{{ ToolPages::url($tid, $cur) }}">{{ trans('pages.'.$tid.'.h1') }}</a></li>
@@ -116,27 +150,16 @@
       </section>
 
       <section class="widget">
-        <h2 class="widget-title"><label for="lang">{{ __('w_lang') }}</label></h2>
-        <select id="lang" class="form-control" onchange="location.href=this.value">
-          @foreach ($locales as $slug => [$name])
-            <option value="{{ isset($activeTool) ? ToolPages::url($activeTool, $slug) : route('home', $slug) }}" @selected($slug === $cur)>{{ $name }}</option>
-          @endforeach
-        </select>
-      </section>
-
-      <section class="widget">
-        <h2 class="widget-title">{{ __('w_pages') }}</h2>
-        <ul>
-          @foreach (ToolPages::infoIds() as $infoId)
-            <li><a href="{{ ToolPages::url($infoId, $cur) }}">{{ trans('info.nav.'.$infoId) }}</a></li>
-          @endforeach
-          <li><a href="{{ route('sitemap.page', $cur) }}">{{ trans('pages.sitemap') }}</a></li>
-        </ul>
+        <h2 class="widget-title">{{ __('w_about') }}</h2>
+        <p>{{ __('w_about_text') }}</p>
+        <p><a href="{{ ToolPages::url('about', $cur) }}">{{ trans('info.nav.about') }}</a></p>
       </section>
     </aside>
   </div>
+</div>
 
-  <footer class="site-footer">
+<footer class="site-footer">
+  <div class="container">
     <div class="row">
       <div class="col-sm-4">
         <h2 class="widget-title">{{ __('w_about') }}</h2>
@@ -146,8 +169,11 @@
         <h2 class="widget-title">{{ trans('pages.tools_h') }}</h2>
         <ul class="list-unstyled">
           @foreach (ToolPages::ids() as $tid)
-            <li><a href="{{ ToolPages::url($tid, $cur) }}">{{ trans('pages.tools_h') }} – {{ $tools[$tid] }}</a></li>
+            <li><a href="{{ ToolPages::url($tid, $cur) }}">{{ $tools[$tid] }}</a></li>
           @endforeach
+          @if ($hasGuides)
+            <li><a href="{{ Guides::indexUrl($cur) }}">{{ trans('guides.nav') }}</a></li>
+          @endif
         </ul>
       </div>
       <div class="col-sm-4">
@@ -161,10 +187,11 @@
       </div>
     </div>
     <p class="site-info">&copy; {{ date('Y') }} SnapInsta.fun</p>
-  </footer>
-</div>
+  </div>
+</footer>
 @unless ($isPlain)
-<script src="{{ asset('assets/app.js') }}"></script>
+<script src="{{ asset('assets/app.js') }}?v={{ filemtime(public_path('assets/app.js')) }}"></script>
 @endunless
+@stack('scripts')
 </body>
 </html>

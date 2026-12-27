@@ -73,6 +73,9 @@ return [
                 'Như mọi trang web, máy chủ của chúng tôi nhận dữ liệu kỹ thuật với mỗi yêu cầu: địa chỉ IP, loại trình duyệt, thiết bị, ngôn ngữ, trang giới thiệu và thời điểm yêu cầu. Chúng tôi chỉ dùng dữ liệu này để hiển thị trang, ngăn chặn lạm dụng (ví dụ giới hạn số yêu cầu mỗi phút) và sửa lỗi. Nhật ký máy chủ được lưu trong thời gian ngắn rồi xóa.',
                 'Khi bạn dán liên kết, liên kết được gửi đến máy chủ của chúng tôi và có thể được chuyển tiếp đến Instagram và dịch vụ tra cứu bên thứ ba để tìm tệp phương tiện. Chỉ liên kết công khai của bài viết được chia sẻ — không bao giờ có thông tin nhận dạng bạn ngoài chính yêu cầu kỹ thuật đó.',
             ]],
+            ['Biểu mẫu liên hệ', [
+                'Nếu bạn viết cho chúng tôi qua biểu mẫu liên hệ, chúng tôi nhận được tên, địa chỉ email, chủ đề và nội dung bạn nhập. Chúng tôi chỉ dùng các thông tin này để trả lời bạn, không công bố hay bán chúng, và chỉ lưu giữ trong thời gian cần thiết để xử lý yêu cầu của bạn.',
+            ]],
             ['Cookie', [
                 'Chúng tôi dùng một số ít cookie. Cookie thiết yếu: cookie phiên và mã bảo mật mà framework của chúng tôi yêu cầu, cùng cookie “lang” ghi nhớ ngôn ngữ bạn chọn (hiệu lực một năm). Cookie đo lường: do Google Analytics đặt thông qua Google Tag Manager để đếm lượt truy cập và hiểu cách trang web được sử dụng. Cookie quảng cáo: do Google AdSense và các đối tác đặt để hiển thị và đo lường quảng cáo.',
                 'Bạn có thể xóa hoặc chặn cookie trong cài đặt trình duyệt. Chặn cookie thiết yếu có thể ảnh hưởng đến hoạt động của trang web.',

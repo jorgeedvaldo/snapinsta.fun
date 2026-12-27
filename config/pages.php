@@ -3,14 +3,42 @@
 return [
     'ids' => ['video', 'photo', 'reels', 'story', 'profile'],
 
+    // Tool pages that are pure guides: the tool cannot do this, so they do not show the download box.
+    'without_form' => ['story'],
+
+    // Editorial guides (content in lang/{locale}/guides.php). Only languages listed here have them.
+    'guides_published' => '2026-12-27',
+    'guides' => [
+        'en' => ['index' => 'guides', 'slugs' => [
+            'sizes' => 'instagram-image-sizes',
+            'captions' => 'how-to-write-instagram-captions',
+            'quality' => 'why-instagram-videos-look-blurry',
+            'backup' => 'back-up-instagram-account',
+            'permission' => 'repost-with-permission',
+            'security' => 'keep-instagram-account-safe',
+            'files' => 'where-downloads-go',
+            'alttext' => 'accessible-instagram-posts',
+        ]],
+        'pt' => ['index' => 'guias', 'slugs' => [
+            'sizes' => 'tamanhos-de-imagem-instagram',
+            'captions' => 'como-escrever-legendas-instagram',
+            'quality' => 'videos-borrados-instagram',
+            'backup' => 'backup-conta-instagram',
+            'permission' => 'repostar-com-permissao',
+            'security' => 'proteger-conta-instagram',
+            'files' => 'onde-ficam-os-downloads',
+            'alttext' => 'posts-acessiveis-instagram',
+        ]],
+    ],
+
     // About / legal pages (content in lang/{locale}/info.php).
     'info_ids' => ['about', 'contact', 'privacy', 'terms', 'dmca'],
 
     // Shown as "Last updated" on the legal pages; change it when you edit them.
-    'legal_updated' => '2026-12-06',
+    'legal_updated' => '2026-12-27',
 
     // Shown as "Updated" under the title of the home and tool pages.
-    'content_updated' => '2026-12-17',
+    'content_updated' => '2026-12-27',
 
     // Locales that have fully written tool-page content. Others fall back to English and are noindex.
     'content_locales' => ['pt', 'en', 'es', 'fr', 'de', 'it', 'id', 'ru', 'ja', 'ko', 'tr', 'pl', 'vi', 'ar', 'hi', 'th', 'cs', 'ro', 'uk', 'zh-cn', 'zh-tw'],

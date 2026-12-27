@@ -51,5 +51,7 @@
   "form_e_email": "Zadejte prosím platný e-mail, abychom vám mohli odpovědět.",
   "form_e_topic": "Vyberte prosím předmět.",
   "form_e_message": "Napište prosím zprávu o délce alespoň 10 znaků (nejvýše 5 000).",
-  "form_e_rate": "Během krátké doby jste odeslali několik zpráv. Počkejte prosím pár minut a zkuste to znovu."
+  "form_e_rate": "Během krátké doby jste odeslali několik zpráv. Počkejte prosím pár minut a zkuste to znovu.",
+  "nf_h": "Stránka nenalezena",
+  "nf_text": "Hledaná stránka neexistuje nebo byla přesunuta. Mohly by vám pomoci tyto odkazy:"
 }

@@ -301,9 +301,9 @@ return [
     ],
 
     'story' => [
-        'title' => 'Instagram Hikaye İndir – Hikayeler ve Öne Çıkanlar Nasıl Kaydedilir | SnapInsta.fun',
+        'title' => 'Instagram Hikayeleri ve Öne Çıkanlar Nasıl Kaydedilir | SnapInsta.fun',
         'desc' => 'Instagram hikayelerini ve öne çıkanlarını kaydetmek için eksiksiz rehber: neler indirilebilir, kendi hikayelerinizi nasıl arşivlersiniz ve güvenli, meşru alternatifler.',
-        'h1' => 'Instagram Hikaye İndirici',
+        'h1' => 'Instagram Hikayeleri ve Öne Çıkanlar Nasıl Kaydedilir',
         'sub' => 'Hikayeleri ve öne çıkanları nasıl saklayacağınızı ve aracın bugün neleri desteklediğini öğrenin.',
         'intro' => [
             'Hikayeler 24 saat sonra kaybolur ve gönderilerle Reels’in aksine yalnızca oturum açmış kullanıcılar tarafından görülebilir. Bu yüzden indirilmeleri normal gönderilerden farklı bir süreç gerektirir.',
@@ -357,9 +357,9 @@ return [
     ],
 
     'profile' => [
-        'title' => 'Instagram Profil İndir – Gönderileri Güvenle Yedekleyin | SnapInsta.fun',
+        'title' => 'Instagram Profili Nasıl Yedeklenir | SnapInsta.fun',
         'desc' => 'Bir Instagram profilini güvenle yedeklemenin yolu: herkese açık gönderileri tek tek HD indirin, kendi hesabınızı dışa aktarın ve şifre çalan araçlardan uzak durun.',
-        'h1' => 'Instagram Profil İndirici',
+        'h1' => 'Instagram Profili Nasıl Yedeklenir',
         'sub' => 'Herkese açık bir profilin gönderilerini tek tek yüksek kalitede saklayın — ve hesabınızı resmi yoldan yedekleyin.',
         'intro' => [
             'Bir profilin tamamını yedeklemek veya bir hesabın en iyi gönderilerini saklamak için genellikle birkaç gönderi indirmek gerekir. Şifrenizi isteyen uygulamalarla risk almak yerine güvenli bir yol öneriyoruz: her herkese açık gönderiyi kendi bağlantısından indirmek.',

@@ -51,5 +51,7 @@
   "form_e_email": "Veuillez indiquer une adresse e-mail valide pour que nous puissions vous répondre.",
   "form_e_topic": "Veuillez choisir un objet.",
   "form_e_message": "Veuillez écrire un message d’au moins 10 caractères (5 000 maximum).",
-  "form_e_rate": "Vous avez envoyé plusieurs messages en peu de temps. Patientez quelques minutes puis réessayez."
+  "form_e_rate": "Vous avez envoyé plusieurs messages en peu de temps. Patientez quelques minutes puis réessayez.",
+  "nf_h": "Page introuvable",
+  "nf_text": "La page que vous cherchez n’existe pas ou a été déplacée. Ces liens peuvent vous aider :"
 }

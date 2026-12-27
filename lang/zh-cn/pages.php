@@ -301,9 +301,9 @@ return [
     ],
 
     'story' => [
-        'title' => 'Instagram 快拍下载 – 如何保存快拍和精选 | SnapInsta.fun',
+        'title' => '如何保存 Instagram 快拍和精选 | SnapInsta.fun',
         'desc' => '保存 Instagram 快拍和精选快拍的完整指南：哪些可以下载、如何归档自己的快拍，以及安全合法的替代方法。',
-        'h1' => 'Instagram 快拍下载器',
+        'h1' => '如何保存 Instagram 快拍和精选',
         'sub' => '了解如何保留快拍和精选，以及本工具目前支持哪些功能。',
         'intro' => [
             '快拍会在 24 小时后消失，而且与帖子和 Reels 不同，只有已登录的用户才能看到。因此，下载快拍需要与普通帖子不同的方法。',
@@ -357,9 +357,9 @@ return [
     ],
 
     'profile' => [
-        'title' => 'Instagram 主页下载 – 安全备份帖子 | SnapInsta.fun',
+        'title' => '如何备份 Instagram 主页 | SnapInsta.fun',
         'desc' => '如何安全备份 Instagram 主页：逐个以高清下载公开帖子、导出自己的账号，并避开窃取密码的工具。',
-        'h1' => 'Instagram 主页下载器',
+        'h1' => '如何备份 Instagram 主页',
         'sub' => '以高画质逐个保存公开主页的帖子——并通过官方方式备份您的账号。',
         'intro' => [
             '要备份整个主页或保留某个账号的精华帖子，通常需要下载多个帖子。与其冒险使用索要密码的应用，我们推荐一种安全的方法：通过链接逐个下载每个公开帖子。',

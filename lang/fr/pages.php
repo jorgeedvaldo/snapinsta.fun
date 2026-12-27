@@ -301,9 +301,9 @@ return [
     ],
 
     'story' => [
-        'title' => 'Télécharger des Stories Instagram – Comment Enregistrer Stories et À la une | SnapInsta.fun',
+        'title' => 'Comment enregistrer les stories et « À la une » Instagram | SnapInsta.fun',
         'desc' => 'Guide complet pour enregistrer les stories et « À la une » d’Instagram : ce qui peut être téléchargé, comment archiver vos propres stories et des alternatives sûres et légitimes.',
-        'h1' => 'Téléchargeur de stories Instagram',
+        'h1' => 'Comment enregistrer les stories et « À la une » Instagram',
         'sub' => 'Découvrez comment conserver stories et « À la une », et ce que l’outil prend en charge aujourd’hui.',
         'intro' => [
             'Les stories disparaissent au bout de 24 heures et, contrairement aux publications et aux Reels, ne sont visibles que par les utilisateurs connectés. C’est pourquoi leur téléchargement demande un processus différent de celui des publications classiques.',
@@ -357,9 +357,9 @@ return [
     ],
 
     'profile' => [
-        'title' => 'Télécharger un Profil Instagram – Sauvegarder les Publications en Sécurité | SnapInsta.fun',
+        'title' => 'Comment sauvegarder un profil Instagram | SnapInsta.fun',
         'desc' => 'Comment sauvegarder un profil Instagram en toute sécurité : téléchargez les publications publiques une par une en HD, exportez votre propre compte et évitez les outils qui volent les mots de passe.',
-        'h1' => 'Téléchargeur de profils Instagram',
+        'h1' => 'Comment sauvegarder un profil Instagram',
         'sub' => 'Conservez les publications d’un profil public, une par une, en haute qualité — et sauvegardez votre compte par la voie officielle.',
         'intro' => [
             'Pour sauvegarder un profil entier, ou garder les meilleures publications d’un compte, il faut généralement télécharger plusieurs publications. Plutôt que de prendre des risques avec des applis qui demandent votre mot de passe, nous recommandons une méthode sûre : télécharger chaque publication publique à partir de son lien.',

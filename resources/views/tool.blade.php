@@ -4,6 +4,8 @@
     use App\Support\ToolPages;
     $cur = app()->getLocale();
     $activeTool = $id;
+    $plainPage = ! ToolPages::hasForm($id);
+    $adsPage = $plainPage && ToolPages::hasContent($cur);
     $canonical = ToolPages::url($id, $cur);
 @endphp
 
@@ -28,16 +30,7 @@
 @section('content')
   @include('partials.page-content')
 
-  <h2>{{ trans('pages.related_h') }}</h2>
-  <div class="list-group">
-    @foreach (ToolPages::ids() as $tid)
-      @continue($tid === $id)
-      <a class="list-group-item" href="{{ ToolPages::url($tid, $cur) }}">
-        <h3 class="list-group-item-heading">{{ trans('pages.'.$tid.'.h1') }}</h3>
-        <p class="list-group-item-text">{{ trans('pages.'.$tid.'.sub') }}</p>
-      </a>
-    @endforeach
-  </div>
-
-  <p class="alert alert-info">{{ trans('pages.legal') }}</p>
+  @if ($plainPage)
+    <p class="alert alert-info">{{ trans('pages.legal') }}</p>
+  @endif
 @endsection

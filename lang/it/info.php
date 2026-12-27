@@ -73,6 +73,9 @@ return [
                 'Come ogni sito web, i nostri server ricevono dati tecnici a ogni richiesta: indirizzo IP, tipo di browser, dispositivo, lingua, pagina di provenienza e orario della richiesta. Li usiamo solo per fornire le pagine, prevenire abusi (ad esempio limitando il numero di richieste al minuto) e correggere errori. I log del server vengono conservati per un breve periodo e poi eliminati.',
                 'Quando incolli un link, questo viene inviato al nostro server e, per trovare i file multimediali, può essere inoltrato a Instagram e a servizi di ricerca di terze parti. Viene condiviso solo il link pubblico del post — mai informazioni che ti identifichino oltre la richiesta tecnica stessa.',
             ]],
+            ['Modulo di contatto', [
+                'Se ci scrivi tramite il modulo di contatto, riceviamo il nome, l’indirizzo email, l’oggetto e il messaggio che inserisci. Li usiamo solo per risponderti, non li pubblichiamo né li vendiamo e li conserviamo solo per il tempo necessario a gestire la tua richiesta.',
+            ]],
             ['Cookie', [
                 'Utilizziamo pochi cookie. Cookie essenziali: un cookie di sessione e un token di sicurezza richiesti dal nostro framework, e un cookie «lang» che ricorda la lingua scelta (valido un anno). Cookie di misurazione: impostati da Google Analytics tramite Google Tag Manager per contare le visite e capire come viene usato il sito. Cookie pubblicitari: impostati da Google AdSense e dai suoi partner per mostrare e misurare gli annunci.',
                 'Puoi eliminare o bloccare i cookie dalle impostazioni del browser. Bloccare i cookie essenziali può compromettere il funzionamento del sito.',
